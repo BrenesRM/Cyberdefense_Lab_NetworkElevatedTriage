@@ -198,7 +198,7 @@ flowchart LR
 | **CI-01: Aislamiento K8s** | [00-namespace.yaml](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/k8s/00-namespace.yaml), [01-networkpolicy.yaml](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/k8s/01-networkpolicy.yaml) | Namespace dedicado y políticas *default-deny*. |
 | **CI-02: Lógica Benigna** | [02-configmap-scripts.yaml](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/k8s/02-configmap-scripts.yaml) | Scripts Python sin dependencias externas. |
 | **CI-03: Cargas de Trabajo** | [03-receiver-service.yaml](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/k8s/03-receiver-service.yaml), [04-triage-lab-pod.yaml](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/k8s/04-triage-lab-pod.yaml) | Receptor interno y Pod multi-contenedor de triage. |
-| **CI-04: Documentación Bilingüe** | [guia_estudiantes_es.md](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/docs/guia_estudiantes_es.md), [student_guide_en.md](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/docs/student_guide_en.md) | Guías de ejecución para estudiantes internacionales. |
+| **CI-04: Documentación Bilingüe y Marcos MITRE** | [guia_estudiantes_es.md](guia_estudiantes_es.md), [student_guide_en.md](student_guide_en.md), [mitre_attack_d3fend.md](mitre_attack_d3fend.md) | Guías de ejecución bilingües y referencia de defensa informada por amenazas (MITRE ATT&CK + D3FEND). |
 | **CI-05: Evidencia Piloto** | [triage_capture.pcapng](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/output/triage_capture.pcapng), [manual_tecnico_v2.pdf](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/output/manual_tecnico_v2.pdf), [static_report.txt](file:///c:/Users/brene/OneDrive/Documents/Analysis_Triage/output/static_report.txt) | Artefactos validados en la corrida piloto. |
 
 ---
@@ -214,10 +214,36 @@ flowchart LR
 
 ---
 
-## 8. Correspondencias y Alineación Pedagógica
+## 8. Correspondencias, Alineación Pedagógica y Marcos MITRE (ATT&CK + D3FEND)
 
-| Resultado de Aprendizaje | Capa ARCADIA | Evidencia Generada por el Sistema | Enfoque Defensivo |
+### 8.1 Alineación Pedagógica con ARCADIA
+
+| Resultado de Aprendizaje | Capa ARCADIA | Evidencia Generada por el Sistema | Enfoque Defensivo (D3FEND) |
 | :--- | :--- | :--- | :--- |
-| Identificar señales estructurales en documentos sin firma maliciosa | SA / LA (`analyzer`) | `manual_tecnico_v2.pdf` + `static_report.txt` | Revisión de objetos activos, metadatos y políticas en visores. |
-| Distinguir tráfico base de red frente a consultas y cadencias atípicas | LA / PA (`capturer` + Wireshark) | `triage_capture.pcapng` (DNS + HTTP periódicos) | Monitoreo DNS (`NXDOMAIN`) y segmentación de salida (*egress*). |
-| Fundamentar un veredicto de triage y controles de mitigación | OA (Evaluación docente) | Informe corto del estudiante (Falso Positivo / Triage Elevado / DFIR) | Toma de decisiones proporcional basada en evidencia correlacionada. |
+| Identificar señales estructurales en documentos sin firma maliciosa | SA / LA (`analyzer`) | `manual_tecnico_v2.pdf` + `static_report.txt` | `D3-FH`, `D3-FCR` y endurecimiento de visores (`D3-ACH`). |
+| Distinguir tráfico base de red frente a consultas y cadencias atípicas | LA / PA (`capturer` + Wireshark) | `triage_capture.pcapng` (DNS + HTTP periódicos) | `D3-DTA`, `D3-PMAD`, `D3-CSPP` y segmentación de salida (`D3-NI`/`D3-OTF`). |
+| Fundamentar un veredicto de triage y controles de mitigación | OA (Evaluación docente) | Informe corto del estudiante (Falso Positivo / Triage Elevado / DFIR) | Toma de decisiones proporcional vinculando ATT&CK con contramedidas D3FEND (`D3-ACH`, `D3-DNSAL`, `D3-PT`). |
+
+### 8.2 Integración Arquitectónica de MITRE ATT&CK y MITRE D3FEND por Fase
+
+La incorporación de **MITRE ATT&CK®** (catálogo de tácticas y técnicas adversarias) y **MITRE D3FEND™** (grafo de contramedidas defensivas enlazado mediante *Artefactos Digitales*) aporta trazabilidad de **Defensa Informada por Amenazas (*Threat-Informed Defense*)** a la arquitectura ISO 42010 / ARCADIA: justifica por qué existen los controles físicos en Kubernetes (PA), estructura la telemetría de detección (LA/SA) y estandariza la evaluación operacional de triage (OA).
+
+```mermaid
+flowchart LR
+    ATT["MITRE ATT&CK (Simulado / Mitigado): T1204.002, T1059.007, T1071.001, T1071.004"]
+    ART["Artefactos Digitales del Lab: PDF (/OpenAction, /JS, /URI), DNS (NXDOMAIN), HTTP (:8080), Pods K8s"]
+    DEF["MITRE D3FEND (Contramedidas ARCADIA): Harden, Detect, Isolate, Evict"]
+
+    ATT -->|"Genera indicadores observables en"| ART
+    DEF -->|"Endurece, detecta, aisla o expulsa via"| ART
+```
+
+| Fase del Laboratorio | Capa ARCADIA | MITRE ATT&CK (Contexto Simulado / Mitigado) | MITRE D3FEND (Cómo opera en la fase) |
+| :--- | :--- | :--- | :--- |
+| **Fase 1: Provisión y Endurecimiento** (`kubectl apply`) | PA / LA | Mitiga `T1611` (Escape al Host), `T1552.007` (Container API), `T1048` (Exfiltración) | **Isolate & Harden:** `D3-NI` (`default-deny-all`), `D3-OTF`/`D3-ITF`, `D3-EI` (sidecar), `D3-SCF` (`seccomp`), `D3-LFP` (`readOnlyRootFilesystem`) |
+| **Fase 2: Artefacto y Triage Estático** | SA / LA | Simula `T1566.001`, `T1204.002` (`/OpenAction`), `T1059.007` (`/JavaScript`), `T1036` (metadatos) | **Detect:** `D3-FH` (MD5/SHA-256) y `D3-FCR` (reglas estructurales sobre objetos PDF y `/URI`) |
+| **Fase 3: Captura y Simulación de Red** | LA / PA | Simula `T1071.004`/`T1568` (`NXDOMAIN`), `T1105` (`GET /docs/manual-update`), `T1071.001` (`POST /telemetry/ping`), `T1571` (`:8080`) | **Detect & Isolate:** `D3-DTA` (captura `.pcapng` en `capturer`) bajo contención estricta `D3-OTF`/`D3-ITF` |
+| **Fase 4: Extracción y Correlación Wireshark** | SA / OA | Reconstrucción de cadena entre tácticas (Ejecución → C2) | **Detect:** `D3-DTA`, `D3-PMAD` (`User-Agent`/cabeceras) y `D3-CSPP` (perfilado de payloads y cadencia de 2s) |
+| **Fase 5: Veredicto, Controles y Limpieza** | OA / EPBS | Clasificación objetiva en **Triage Elevado** basada en evidencia correlacionada | **Harden, Isolate & Evict:** `D3-ACH` (visores PDF), `D3-DNSAL`/`D3-DNSDL`, `D3-OTF` (CNI) y `D3-PT` (`kubectl delete ns`) |
+
+> Detalle completo de técnicas, artefactos y criterios de veredicto en [mitre_attack_d3fend.md](mitre_attack_d3fend.md).

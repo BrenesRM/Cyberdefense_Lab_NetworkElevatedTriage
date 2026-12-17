@@ -234,6 +234,7 @@
     <div class="badges">
       <span class="badge">ISO/IEC/IEEE 42010</span>
       <span class="badge">Metodología ARCADIA</span>
+      <span class="badge">MITRE ATT&amp;CK + D3FEND</span>
       <span class="badge">100% Diagramas Mermaid</span>
       <span class="badge">Kubernetes · Ciberdefensa</span>
     </div>
@@ -255,13 +256,14 @@
     <button class="tab-btn" data-tab="oa-sa">2. OA, SA &amp; Máquina de Estados</button>
     <button class="tab-btn" data-tab="la-pa">3. LA &amp; PA (Lógica / Física K8s)</button>
     <button class="tab-btn" data-tab="adrs">4. EPBS, ADRs &amp; Pedagogía</button>
+    <button class="tab-btn" data-tab="mitre">5. MITRE ATT&amp;CK &amp; D3FEND</button>
   </div>
 </nav>
 
 <main>
   <section class="kpi-strip">
     <div class="kpi"><div class="num">5 Capas</div><div class="lbl">ARCADIA completas (OA → EPBS)</div></div>
-    <div class="kpi"><div class="num">7 Diagramas</div><div class="lbl">100% Mermaid (Flujo, Secuencia, Estado)</div></div>
+    <div class="kpi"><div class="num">8 Diagramas</div><div class="lbl">100% Mermaid (Flujo, Secuencia, Estado, MITRE)</div></div>
     <div class="kpi"><div class="num">3 Políticas</div><div class="lbl">NetworkPolicy default-deny</div></div>
     <div class="kpi"><div class="num">142 Paquetes</div><div class="lbl">Captura piloto validada (.pcapng)</div></div>
     <div class="kpi"><div class="num">0% Externo</div><div class="lbl">Tráfico hacia Internet bloqueado</div></div>
@@ -521,6 +523,82 @@ flowchart LR
             <td>OA / EPBS</td>
             <td><code>guia_estudiantes_es.md</code> · <code>student_guide_en.md</code></td>
             <td>Clasificación proporcional (Falso Positivo / Triage Elevado / DFIR).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PANEL 5: MITRE ATT&CK & D3FEND -->
+  <section id="mitre" class="panel">
+    <div class="card">
+      <h2><span class="tag tag-teal">Threat-Informed Defense</span> Qué son MITRE ATT&amp;CK y MITRE D3FEND y qué valor aportan</h2>
+      <p class="subtitle">Puente conceptual entre comportamientos adversarios simulados (ATT&amp;CK) y contramedidas defensivas (D3FEND) a través de los artefactos digitales del laboratorio.</p>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="mini-card">
+          <h3>MITRE ATT&amp;CK® (Comportamiento Adversario)</h3>
+          <p>Base de conocimiento estándar de <strong>Tácticas</strong> (<em>por qué</em>) y <strong>Técnicas</strong> (<em>cómo</em>). En este entorno 100% benigno ofrece vocabulario SOC/DFIR para clasificar los marcadores simulados del PDF y del tráfico interno.</p>
+        </div>
+        <div class="mini-card">
+          <h3>MITRE D3FEND™ (Contramedidas Defensivas)</h3>
+          <p>Grafo de conocimiento de controles defensivos (<em>Harden, Detect, Isolate, Evict</em>) conectados a ATT&amp;CK mediante <strong>Artefactos Digitales</strong> compartidos (objetos PDF, DNS, HTTP y contenedores K8s).</p>
+        </div>
+      </div>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart LR
+    ATT["MITRE ATT&amp;CK (Simulado / Mitigado): T1204.002, T1059.007, T1071.001, T1071.004"]
+    ART["Artefactos Digitales del Lab: PDF (/OpenAction, /JS, /URI), DNS (NXDOMAIN), HTTP (:8080), Pods K8s"]
+    DEF["MITRE D3FEND (Contramedidas ARCADIA): Harden, Detect, Isolate, Evict"]
+
+    ATT -->|"Genera indicadores observables en"| ART
+    DEF -->|"Endurece, detecta, aisla o expulsa via"| ART
+        </pre>
+      </div>
+      <div class="grid-4" style="margin-top:14px;">
+        <div class="mini-card"><h3>Lenguaje SOC Común</h3><p>Sustituye notas informales por IDs estándar de técnicas y controles.</p></div>
+        <div class="mini-card"><h3>Más Allá de Firmas</h3><p>Demuestra el valor de <code>D3-FCR</code> y <code>D3-DTA</code> cuando <code>D3-FH</code> no alerta.</p></div>
+        <div class="mini-card"><h3>Trazabilidad K8s</h3><p>Vincula <code>NetworkPolicy</code>, <code>seccomp</code> y sidecar con <code>D3-NI</code>, <code>D3-SCF</code> y <code>D3-EI</code>.</p></div>
+        <div class="mini-card"><h3>Veredicto Objetivo</h3><p>Calibra <em>Falso Positivo</em> vs <em>Triage Elevado</em> vs <em>DFIR</em> con evidencia correlacionada.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">Ciclo Completo</span> Cómo funcionan ATT&amp;CK y D3FEND en cada fase del laboratorio</h2>
+      <table>
+        <thead>
+          <tr><th>Fase del Laboratorio</th><th>Capa ARCADIA</th><th>MITRE ATT&amp;CK (Simulado / Mitigado)</th><th>MITRE D3FEND (Cómo opera)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Provisión y Endurecimiento</strong><br/><code>kubectl apply -f k8s/</code></td>
+            <td>PA / LA</td>
+            <td>Mitiga <code>T1611</code> (Escape al Host), <code>T1552.007</code> (Container API), <code>T1048</code> (Exfiltración)</td>
+            <td><strong>Isolate &amp; Harden:</strong> <code>D3-NI</code> (<code>default-deny-all</code>), <code>D3-OTF</code>/<code>D3-ITF</code>, <code>D3-EI</code> (sidecar), <code>D3-SCF</code> (<code>seccomp</code>), <code>D3-LFP</code> (RootFS RO)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Artefacto y Triage Estático</strong><br/><code>generate_artifact.py</code> / <code>static_triage.py</code></td>
+            <td>SA / LA</td>
+            <td>Simula <code>T1566.001</code>, <code>T1204.002</code> (<code>/OpenAction</code>), <code>T1059.007</code> (<code>/JavaScript</code>), <code>T1036</code> (metadatos)</td>
+            <td><strong>Detect:</strong> <code>D3-FH</code> (hashes MD5/SHA-256) y <code>D3-FCR</code> (inspección estructural de etiquetas PDF y <code>/URI</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Captura y Simulación de Red</strong><br/><code>tshark</code> / <code>simulate_traffic.py</code></td>
+            <td>LA / PA</td>
+            <td>Simula <code>T1071.004</code>/<code>T1568</code> (<code>NXDOMAIN</code>), <code>T1105</code> (<code>GET /docs/manual-update</code>), <code>T1071.001</code> (<code>POST /telemetry/ping</code>), <code>T1571</code> (<code>:8080</code>)</td>
+            <td><strong>Detect &amp; Isolate:</strong> <code>D3-DTA</code> (captura <code>.pcapng</code> en <code>capturer</code>) contenida por <code>D3-OTF</code>/<code>D3-ITF</code></td>
+          </tr>
+          <tr>
+            <td><strong>4. Extracción y Correlación</strong><br/><code>kubectl cp</code> + Wireshark</td>
+            <td>SA / OA</td>
+            <td>Correlación entre tácticas (Ejecución → C2) separando ruido base de anomalías</td>
+            <td><strong>Detect:</strong> <code>D3-DTA</code> (<code>dns.flags.rcode == 3</code>), <code>D3-PMAD</code> (<code>User-Agent</code>/cabeceras) y <code>D3-CSPP</code> (payloads y cadencia 2s)</td>
+          </tr>
+          <tr>
+            <td><strong>5. Veredicto, Controles y Limpieza</strong><br/>Informe + <code>kubectl delete</code></td>
+            <td>OA / EPBS</td>
+            <td>Veredicto sustentado en <strong>Triage Elevado</strong> (indicadores confirmados sin payload ejecutable ni salida externa)</td>
+            <td><strong>Harden, Isolate &amp; Evict:</strong> <code>D3-ACH</code> (visores PDF), <code>D3-DNSAL</code>/<code>D3-DNSDL</code>, <code>D3-OTF</code> en CNI y <code>D3-PT</code> (destrucción limpia del Namespace)</td>
           </tr>
         </tbody>
       </table>
