@@ -1,0 +1,17 @@
+=== REPORTE DE ANALISIS ESTATICO (BENIGNO) ===
+Archivo: /work/artifacts/manual_tecnico_v2.pdf
+Tamano: 1275 bytes
+MD5:    7fd1d9f916fa8fe06cdf5eab23e579f0
+SHA256: 9728a836853ad0dd799b135f28d5cd83c6ee73a0432803e89dbca98bbbe35d63
+Cabecera: %PDF-1.4
+
+--- Indicadores Estructurales ---
+/OpenAction : 1
+/JavaScript : 1
+/JS         : 1
+/URI        : 2
+/Author     : 1
+/Producer   : 1
+
+--- URIs Detectadas ---
+- http://benign-receiver.cyber-triage-lab.svc.cluster.local:8080/docs/manual-update

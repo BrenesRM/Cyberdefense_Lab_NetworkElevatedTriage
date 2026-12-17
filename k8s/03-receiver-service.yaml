@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: benign-receiver
+  namespace: cyber-triage-lab
+  labels:
+    app: benign-receiver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: benign-receiver
+  template:
+    metadata:
+      labels:
+        app: benign-receiver
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: receiver
+          image: python:3.12-alpine
+          command: ["python3", "/scripts/receiver_server.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: lab-scripts
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: benign-receiver
+  namespace: cyber-triage-lab
+  labels:
+    app: benign-receiver
+spec:
+  type: ClusterIP
+  selector:
+    app: benign-receiver
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

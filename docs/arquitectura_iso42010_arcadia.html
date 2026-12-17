@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura y Diseño — ISO/IEC/IEEE 42010 & ARCADIA (Mermaid) | Cyber Triage Lab</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #dbe3ef;
+      --accent: #1d4ed8;
+      --accent-soft: #e0ebff;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b1220 0%, #152544 55%, #1d4ed8 100%);
+      color: #f8fafc;
+      padding: 44px 28px 36px;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .hero p { margin: 0; max-width: 790px; color: #cbd5e1; font-size: 1.01rem; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      align-items: center;
+    }
+    .hero-meta strong { color: #ffffff; }
+    .btn-print {
+      margin-left: auto;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-print:hover { background: #e2e8f0; }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    main { max-width: 1180px; margin: 28px auto 64px; padding: 0 28px; }
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet); }
+    .subtitle { margin: 0 0 16px; color: var(--ink-muted); font-size: 0.94rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+    }
+    .mini-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+    .mini-card p { margin: 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    code {
+      background: #eef2f7;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.84em;
+    }
+
+    .mermaid-box {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      overflow-x: auto;
+      margin: 12px 0 6px;
+      text-align: center;
+    }
+    pre.mermaid {
+      margin: 0;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      background: transparent;
+      white-space: pre;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .num { font-size: 1.45rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .kpi .lbl { font-size: 0.8rem; color: var(--ink-muted); margin-top: 3px; }
+
+    footer { text-align: center; color: var(--ink-muted); font-size: 0.82rem; padding: 18px 24px 36px; }
+
+    @media print {
+      .nav-wrap, .btn-print { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badges">
+      <span class="badge">ISO/IEC/IEEE 42010</span>
+      <span class="badge">Metodología ARCADIA</span>
+      <span class="badge">100% Diagramas Mermaid</span>
+      <span class="badge">Kubernetes · Ciberdefensa</span>
+    </div>
+    <h1>Documento de Arquitectura y Diseño — Laboratorio de Triage Elevado</h1>
+    <p>Descripción arquitectónica multiperspectiva (OA · SA · LA · PA · EPBS) con diagramas, flujos y máquinas de estado exclusivamente en Mermaid para prácticas universitarias en Kubernetes.</p>
+    <div class="hero-meta">
+      <div><strong>Sistema de Interés:</strong> <code>cyber-triage-lab</code></div>
+      <div><strong>Versión:</strong> 1.1</div>
+      <div><strong>Clúster validado:</strong> Kubernetes v1.36.1</div>
+      <div><strong>Idiomas:</strong> ES / EN</div>
+      <button class="btn-print" onclick="prepareAndPrint()">Imprimir / Exportar PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap" aria-label="Vistas de Arquitectura">
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="iso">1. ISO 42010 &amp; Puente ARCADIA</button>
+    <button class="tab-btn" data-tab="oa-sa">2. OA, SA &amp; Máquina de Estados</button>
+    <button class="tab-btn" data-tab="la-pa">3. LA &amp; PA (Lógica / Física K8s)</button>
+    <button class="tab-btn" data-tab="adrs">4. EPBS, ADRs &amp; Pedagogía</button>
+  </div>
+</nav>
+
+<main>
+  <section class="kpi-strip">
+    <div class="kpi"><div class="num">5 Capas</div><div class="lbl">ARCADIA completas (OA → EPBS)</div></div>
+    <div class="kpi"><div class="num">7 Diagramas</div><div class="lbl">100% Mermaid (Flujo, Secuencia, Estado)</div></div>
+    <div class="kpi"><div class="num">3 Políticas</div><div class="lbl">NetworkPolicy default-deny</div></div>
+    <div class="kpi"><div class="num">142 Paquetes</div><div class="lbl">Captura piloto validada (.pcapng)</div></div>
+    <div class="kpi"><div class="num">0% Externo</div><div class="lbl">Tráfico hacia Internet bloqueado</div></div>
+  </section>
+
+  <!-- PANEL 1: ISO 42010 -->
+  <section id="iso" class="panel active">
+    <div class="card">
+      <h2><span class="tag tag-blue">ISO/IEC/IEEE 42010</span> Puente ISO 42010 ↔ ARCADIA</h2>
+      <p class="subtitle">Correspondencia estructural entre la descripción arquitectónica ISO 42010 y las cinco perspectivas de ARCADIA.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart TD
+    ISO["ISO/IEC/IEEE 42010: Architecture Description"]
+    ST["Stakeholders y Concerns"]
+    VP["Architecture Viewpoints"]
+    AD["Architecture Rationale (ADRs)"]
+
+    ISO --> ST
+    ISO --> VP
+    ISO --> AD
+
+    VP --> OA["OA: Operational Analysis"]
+    OA --> SA["SA: System Analysis"]
+    SA --> LA["LA: Logical Architecture"]
+    LA --> PA["PA: Physical Architecture (K8s)"]
+    PA --> EPBS["EPBS: End Product Breakdown"]
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Stakeholders y Concerns (ISO 42010 §5.3)</h2>
+      <table>
+        <thead>
+          <tr><th>Stakeholder</th><th>Concerns Principales</th><th>Vista Primaria</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Docente</strong></td><td>Reproducibilidad rápida, seguridad 100% benigna y documentación bilingüe (ES/EN).</td><td>OA · SA · EPBS</td></tr>
+          <tr><td><strong>Estudiante</strong></td><td>Observabilidad clara en Wireshark local y criterios comprensibles de triage defensivo.</td><td>OA · SA · LA</td></tr>
+          <tr><td><strong>Admin K8s / Seguridad</strong></td><td>Contención de red (<em>default-deny</em>), contenedores sin <code>root</code> y cero tráfico externo.</td><td>LA · PA</td></tr>
+          <tr><td><strong>Coordinación Académica</strong></td><td>Coherencia entre objetivos curriculares, laboratorio práctico y controles defensivos.</td><td>OA · Alineación</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PANEL 2: OA, SA & STATE MACHINE -->
+  <section id="oa-sa" class="panel">
+    <div class="card">
+      <h2><span class="tag tag-teal">ARCADIA · OA</span> Análisis Operacional y Capacidades</h2>
+      <p class="subtitle">Relación entre actores del aula y capacidades operacionales perseguidas por el laboratorio.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart LR
+    DOC["Docente (Supervisa lab)"] -->|"Provisiona entorno aislado"| CAP1["Capacidad: Laboratorio Reproducible y Benigno"]
+    EST["Estudiante (Ejecuta triage ES/EN)"] -->|"Inspecciona artefacto y trafico"| CAP2["Capacidad: Correlacion Estatica y de Red"]
+    EST -->|"Emite veredicto defensivo"| CAP3["Capacidad: Decision de Triage y Controles"]
+    SEC["Administrador K8s (Contencion)"] -->|"Verifica aislamiento"| CAP1
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-teal">ARCADIA · SA</span> Secuencia de Interacción y Frontera del Sistema</h2>
+      <p class="subtitle">Flujo entre el clúster Kubernetes aislado y la estación local externa con Wireshark.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+sequenceDiagram
+    actor Estudiante
+    participant K8s as "Cluster Kubernetes (cyber-triage-lab)"
+    participant Analyzer as "Funcion: Analisis y Simulacion"
+    participant Capturer as "Funcion: Captura de Red"
+    participant Receiver as "Funcion: Receptor Interno"
+    participant WS as "Wireshark Local (Externo)"
+
+    Estudiante->>K8s: kubectl apply -f k8s/
+    Estudiante->>Analyzer: Generar PDF benigno y reporte estatico
+    Estudiante->>Capturer: Iniciar captura tshark (.pcapng)
+    Estudiante->>Analyzer: Ejecutar simulacion DNS/HTTP interna
+    Analyzer->>Receiver: GET /docs/manual-update + POST /telemetry/ping
+    Capturer-->>Capturer: Persistir tramas en volumen compartido
+    Estudiante->>K8s: kubectl cp (extraer .pcapng y reportes)
+    Estudiante->>WS: Abrir triage_capture.pcapng y emitir veredicto
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">Máquina de Estados</span> Ciclo de Vida del Laboratorio y Decisión de Triage</h2>
+      <p class="subtitle">Transiciones de estado desde el aprovisionamiento declarativo hasta la clasificación defensiva y limpieza.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Provisionado: kubectl apply -f k8s/
+    Provisionado --> ArtefactoGenerado: generate_artifact.py
+    ArtefactoGenerado --> TriageEstatico: static_triage.py
+    TriageEstatico --> CapturaActiva: tshark -w .pcapng
+    CapturaActiva --> SimulacionCompleta: simulate_traffic.py
+    SimulacionCompleta --> EvidenciaExtraida: kubectl cp
+    EvidenciaExtraida --> AnalisisWireshark: Abrir .pcapng local
+
+    AnalisisWireshark --> FalsoPositivo: Solo ruido esperado
+    AnalisisWireshark --> TriageElevado: Senales estructurales + red atipica
+    AnalisisWireshark --> EscalacionDFIR: Riesgo critico confirmado
+
+    FalsoPositivo --> Limpieza: kubectl delete ns
+    TriageElevado --> Limpieza: kubectl delete ns
+    EscalacionDFIR --> Limpieza: kubectl delete ns
+    Limpieza --> [*]
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: LA & PA -->
+  <section id="la-pa" class="panel">
+    <div class="card">
+      <h2><span class="tag tag-violet">ARCADIA · LA</span> Arquitectura Lógica y Zonas de Contención</h2>
+      <p class="subtitle">Separación de responsabilidades entre ejecución benigna, captura de paquetes y estación analítica externa.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart TD
+    subgraph Z1["Zona de Contencion Logica (Aislamiento Total)"]
+        POL["Politica de Aislamiento de Red"]
+        CFG["Repositorio de Scripts Benignos"]
+        GEN["Generador y Analizador Estatico"]
+        SIM["Simulador de Trafico Controlado"]
+        CAP["Motor de Captura de Paquetes"]
+        REC["Receptor HTTP Interno"]
+        STO["Almacenamiento Efimero Compartido"]
+
+        CFG --> GEN
+        CFG --> SIM
+        CFG --> REC
+        GEN --> STO
+        CAP --> STO
+        SIM -->|"Consultas DNS internas + HTTP"| REC
+        POL -.->|"Restringe egress/ingress"| SIM
+        POL -.->|"Restringe egress/ingress"| REC
+    end
+
+    subgraph Z2["Estacion de Trabajo Externa"]
+        WIR["Herramienta Externa: Wireshark"]
+    end
+
+    STO -->|"Extraccion controlada (kubectl cp)"| WIR
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-amber">ARCADIA · PA</span> Arquitectura Física en Kubernetes</h2>
+      <p class="subtitle">Despliegue concreto de Pods, Sidecar de captura con mínimo privilegio, políticas de red y volúmenes.</p>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart TD
+    subgraph NODE["Nodo Kubernetes (docker-desktop / kind / k3s)"]
+        DNS["kube-system: CoreDNS (UDP/TCP 53)"]
+
+        subgraph NS["Namespace: cyber-triage-lab (NetworkPolicy default-deny-all)"]
+            CM["ConfigMap: lab-scripts"]
+
+            subgraph POD1["Pod: triage-workbench (fsGroup: 1000)"]
+                C1["Contenedor: analyzer (python:3.12-alpine, UID 1000, drop ALL)"]
+                C2["Contenedor: capturer (netshoot:v0.13, NET_RAW + NET_ADMIN)"]
+                VOL["Volume emptyDir: /work (artifacts + captures)"]
+                C1 --- VOL
+                C2 --- VOL
+            end
+
+            SVC["Service ClusterIP: benign-receiver:8080"]
+            POD2["Deployment: benign-receiver (python:3.12-alpine, UID 1000, drop ALL)"]
+
+            CM -.->|"mount /scripts (ro)"| C1
+            CM -.->|"mount /scripts (ro)"| POD2
+            C1 -->|"HTTP 8080 (allow-internal-lab-egress)"| SVC
+            SVC --> POD2
+            C1 -->|"DNS 53"| DNS
+        end
+    end
+
+    WS["Estacion Local: Wireshark"]
+    VOL -->|"kubectl cp (.pcapng / .pdf / .txt)"| WS
+        </pre>
+      </div>
+
+      <div class="grid-4" style="margin-top:14px;">
+        <div class="mini-card"><h3>Seccomp &amp; Non-Root</h3><p><code>RuntimeDefault</code> y UID 1000 en <code>analyzer</code> y <code>benign-receiver</code>.</p></div>
+        <div class="mini-card"><h3>RootFS Solo Lectura</h3><p><code>readOnlyRootFilesystem: true</code> en todos los contenedores.</p></div>
+        <div class="mini-card"><h3>Sin Token K8s API</h3><p><code>automountServiceAccountToken: false</code> para reducir superficie.</p></div>
+        <div class="mini-card"><h3>Nota CNI de Aula</h3><p>Usar Calico o Cilium para enforcement estricto de <code>NetworkPolicy</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 4: EPBS, ADRs & PEDAGOGY -->
+  <section id="adrs" class="panel">
+    <div class="card">
+      <h2><span class="tag tag-violet">ARCADIA · EPBS</span> Estructura de Desglose de Producto</h2>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart LR
+    ROOT["EPBS: Cyber Triage Lab"]
+    ROOT --> CI1["CI-01: Aislamiento K8s (00-namespace, 01-networkpolicy)"]
+    ROOT --> CI2["CI-02: Logica Benigna (02-configmap-scripts)"]
+    ROOT --> CI3["CI-03: Cargas de Trabajo (03-receiver, 04-triage-workbench)"]
+    ROOT --> CI4["CI-04: Guias y Arquitectura (ES, EN, ISO 42010/ARCADIA)"]
+    ROOT --> CI5["CI-05: Evidencia Piloto (.pcapng, .pdf, .txt)"]
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-violet">ISO 42010 Rationale</span> Decisiones de Arquitectura (ADRs)</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>ADR-01 · Sidecar de Captura Separado</h3>
+          <p>Aísla <code>NET_RAW</code> y <code>NET_ADMIN</code> exclusivamente en <code>capturer</code> compartiendo el namespace de red del Pod, manteniendo a <code>analyzer</code> sin privilegios.</p>
+        </div>
+        <div class="mini-card">
+          <h3>ADR-02 · Scripts vía ConfigMap (Python stdlib)</h3>
+          <p>Elimina builds personalizados y dependencias externas, permitiendo despliegue inmediato en aulas con conectividad restringida.</p>
+        </div>
+        <div class="mini-card">
+          <h3>ADR-03 · Wireshark Exclusivamente Externo</h3>
+          <p>Evita exponer interfaces gráficas dentro del clúster y replica el flujo real de análisis sobre capturas <code>.pcapng</code> extraídas.</p>
+        </div>
+        <div class="mini-card">
+          <h3>ADR-04 · Contención Declarativa Default-Deny</h3>
+          <p>Codifica el aislamiento de red como manifiesto auditable en Git, dejando explícita la necesidad de un CNI con enforcement en aula.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Alineación Pedagógica</h2>
+      <table>
+        <thead>
+          <tr><th>Resultado de Aprendizaje</th><th>Capa ARCADIA</th><th>Artefacto / CI (EPBS)</th><th>Enfoque Defensivo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Detectar señales estructurales en documentos sin firma maliciosa</td>
+            <td>SA / LA</td>
+            <td><code>02-configmap-scripts.yaml</code> → <code>manual_tecnico_v2.pdf</code></td>
+            <td>Inspección de objetos activos y restricciones en visores de PDF.</td>
+          </tr>
+          <tr>
+            <td>Correlacionar tráfico DNS y HTTP interno frente al ruido de protocolo</td>
+            <td>LA / PA</td>
+            <td><code>04-triage-lab-pod.yaml</code> → <code>triage_capture.pcapng</code></td>
+            <td>Monitoreo de <code>NXDOMAIN</code> y políticas de salida estrictas.</td>
+          </tr>
+          <tr>
+            <td>Emitir un veredicto fundado de triage en contexto internacional (ES/EN)</td>
+            <td>OA / EPBS</td>
+            <td><code>guia_estudiantes_es.md</code> · <code>student_guide_en.md</code></td>
+            <td>Clasificación proporcional (Falso Positivo / Triage Elevado / DFIR).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Cyber Triage Lab · Documento de Arquitectura ISO/IEC/IEEE 42010 + ARCADIA (Mermaid) · Entorno 100% Benigno
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#eff6ff',
+      primaryTextColor: '#0f172a',
+      primaryBorderColor: '#1d4ed8',
+      lineColor: '#334155',
+      secondaryColor: '#f0fdfa',
+      tertiaryColor: '#fffbeb',
+      fontFamily: 'Segoe UI, system-ui, sans-serif'
+    }
+  });
+
+  async function renderPanelMermaid(panelEl) {
+    const nodes = Array.from(panelEl.querySelectorAll('pre.mermaid:not([data-processed="true"])'));
+    if (nodes.length > 0) {
+      await mermaid.run({ nodes });
+    }
+  }
+
+  // Render active tab on load
+  const initialPanel = document.querySelector('.panel.active');
+  if (initialPanel) {
+    await renderPanelMermaid(initialPanel);
+  }
+
+  // Render on tab switch
+  const buttons = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.tab);
+      target.classList.add('active');
+      await renderPanelMermaid(target);
+    });
+  });
+
+  // Render all tabs cleanly before printing
+  window.prepareAndPrint = async () => {
+    panels.forEach(p => p.style.display = 'block');
+    for (const p of panels) {
+      await renderPanelMermaid(p);
+    }
+    window.print();
+    panels.forEach(p => p.style.display = '');
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab-scripts
+  namespace: cyber-triage-lab
+data:
+  receiver_server.py: |
+    #!/usr/bin/env python3
+    """Receptor HTTP benigno interno para el laboratorio de ciberdefensa."""
+    import json
+    import sys
+    from datetime import datetime, timezone
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class BenignReceiverHandler(BaseHTTPRequestHandler):
+        def _send_json(self, status_code, payload):
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Lab-Mode", "benign-simulation")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            now = datetime.now(timezone.utc).isoformat()
+            self._send_json(200, {
+                "status": "ok",
+                "endpoint": self.path,
+                "timestamp": now,
+                "note": "Respuesta benigna de laboratorio interno"
+            })
+
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(length).decode("utf-8", errors="replace")
+            now = datetime.now(timezone.utc).isoformat()
+            print(f"[{now}] POST {self.path} body={raw_body}", flush=True)
+            self._send_json(200, {
+                "status": "received",
+                "endpoint": self.path,
+                "bytes": length,
+                "timestamp": now
+            })
+
+        def log_message(self, fmt, *args):
+            now = datetime.now(timezone.utc).isoformat()
+            sys.stdout.write(f"[{now}] {self.address_string()} - {fmt % args}\n")
+            sys.stdout.flush()
+
+    if __name__ == "__main__":
+        server = HTTPServer(("0.0.0.0", 8080), BenignReceiverHandler)
+        print("Benign receiver listening on 0.0.0.0:8080", flush=True)
+        server.serve_forever()
+
+  generate_artifact.py: |
+    #!/usr/bin/env python3
+    """Genera un PDF 100% benigno con marcadores estructurales educativos para triage estatico."""
+    import hashlib
+    import os
+
+    OUTPUT_PATH = "/work/artifacts/manual_tecnico_v2.pdf"
+
+    def build_benign_pdf() -> bytes:
+        objects = [
+            b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R /OpenAction 6 0 R >>\nendobj\n",
+            b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+            (
+                b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /Annots [7 0 R] >>\nendobj\n"
+            ),
+            b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+            (
+                b"5 0 obj\n<< /Length 138 >>\nstream\n"
+                b"BT /F1 14 Tf 72 720 Td (Manual Tecnico Interno - Rev 2.4) Tj "
+                b"0 -24 Td /F1 10 Tf (Artefacto 100% benigno para practica universitaria de triage.) Tj ET\n"
+                b"endstream\nendobj\n"
+            ),
+            # Marcador educativo inofensivo: comentario sin logica activa ni payload
+            (
+                b"6 0 obj\n<< /Type /Action /S /JavaScript "
+                b"/JS (/* MARCADOR EDUCATIVO BENIGNO - SIN ACCION EJECUTABLE */) >>\nendobj\n"
+            ),
+            # Anotacion URI apuntando exclusivamente al servicio interno del Namespace
+            (
+                b"7 0 obj\n<< /Type /Annot /Subtype /Link /Rect [72 640 360 660] "
+                b"/A << /Type /Action /S /URI "
+                b"/URI (http://benign-receiver.cyber-triage-lab.svc.cluster.local:8080/docs/manual-update) >> >>\nendobj\n"
+            ),
+            (
+                b"8 0 obj\n<< /Title (Manual Tecnico de Operaciones) "
+                b"/Author (Soporte Externo Lab) "
+                b"/Creator (DocBuilder-Sim/1.0) "
+                b"/Producer (K8s-CyberDefense-Edu-Generator) >>\nendobj\n"
+            ),
+        ]
+
+        header = b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"
+        chunks = [header]
+        offsets = [0]
+        cursor = len(header)
+
+        for obj in objects:
+            offsets.append(cursor)
+            chunks.append(obj)
+            cursor += len(obj)
+
+        xref_start = cursor
+        xref_lines = [f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode("ascii")]
+        for off in offsets[1:]:
+            xref_lines.append(f"{off:010d} 00000 n \n".encode("ascii"))
+
+        trailer = (
+            f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R /Info 8 0 R >>\n"
+            f"startxref\n{xref_start}\n%%EOF\n"
+        ).encode("ascii")
+
+        return b"".join(chunks + xref_lines + [trailer])
+
+    def main():
+        os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+        pdf_bytes = build_benign_pdf()
+        with open(OUTPUT_PATH, "wb") as f:
+            f.write(pdf_bytes)
+
+        sha256 = hashlib.sha256(pdf_bytes).hexdigest()
+        print(f"Artefacto generado: {OUTPUT_PATH}")
+        print(f"Tamano (bytes): {len(pdf_bytes)}")
+        print(f"SHA-256: {sha256}")
+
+    if __name__ == "__main__":
+        main()
+
+  static_triage.py: |
+    #!/usr/bin/env python3
+    """Inspeccion estatica basica y benigna del artefacto PDF dentro del Pod."""
+    import hashlib
+    import os
+    import re
+
+    TARGET_PATH = "/work/artifacts/manual_tecnico_v2.pdf"
+    REPORT_PATH = "/work/artifacts/static_report.txt"
+    MARKERS = [b"/OpenAction", b"/JavaScript", b"/JS", b"/URI", b"/Author", b"/Producer"]
+
+    def main():
+        if not os.path.exists(TARGET_PATH):
+            raise SystemExit(f"No se encontro el artefacto: {TARGET_PATH}")
+
+        with open(TARGET_PATH, "rb") as f:
+            data = f.read()
+
+        lines = [
+            "=== REPORTE DE ANALISIS ESTATICO (BENIGNO) ===",
+            f"Archivo: {TARGET_PATH}",
+            f"Tamano: {len(data)} bytes",
+            f"MD5:    {hashlib.md5(data).hexdigest()}",
+            f"SHA256: {hashlib.sha256(data).hexdigest()}",
+            f"Cabecera: {data[:8].decode('ascii', errors='replace')}",
+            "",
+            "--- Indicadores Estructurales ---",
+        ]
+
+        for marker in MARKERS:
+            count = data.count(marker)
+            lines.append(f"{marker.decode('ascii'):12s}: {count}")
+
+        uris = re.findall(rb"http://[^\)\s]+", data)
+        lines.append("")
+        lines.append("--- URIs Detectadas ---")
+        for uri in uris:
+            lines.append(f"- {uri.decode('ascii', errors='replace')}")
+
+        report = "\n".join(lines) + "\n"
+        with open(REPORT_PATH, "w", encoding="utf-8") as f:
+            f.write(report)
+
+        print(report, end="")
+
+    if __name__ == "__main__":
+        main()
+
+  simulate_traffic.py: |
+    #!/usr/bin/env python3
+    """Simulador de trafico de red 100% benigno dentro del Namespace aislado."""
+    import json
+    import os
+    import socket
+    import time
+    import urllib.error
+    import urllib.request
+
+    BASE_HOST = os.getenv(
+        "RECEIVER_HOST",
+        "benign-receiver.cyber-triage-lab.svc.cluster.local",
+    )
+    BASE_PORT = int(os.getenv("RECEIVER_PORT", "8080"))
+    PULSES = int(os.getenv("SIM_PULSES", "3"))
+    INTERVAL_SEC = float(os.getenv("SIM_INTERVAL_SEC", "2.0"))
+
+    # Nombres internos/no enrutables para generar consultas DNS observables sin salir a Internet
+    SIMULATED_DNS_NAMES = [
+        BASE_HOST,
+        "cfg-check.cyber-triage-lab.svc.cluster.local",
+        "telemetry-node-01.lab.invalid",
+    ]
+
+    def resolve_names():
+        for name in SIMULATED_DNS_NAMES:
+            try:
+                ip = socket.gethostbyname(name)
+                print(f"[DNS] {name} -> {ip}", flush=True)
+            except socket.gaierror as exc:
+                print(f"[DNS] {name} -> NXDOMAIN/no resuelto ({exc})", flush=True)
+
+    def send_http(path, method="GET", body=None):
+        url = f"http://{BASE_HOST}:{BASE_PORT}{path}"
+        headers = {"User-Agent": "DocViewer-LabSim/1.0 (benign)"}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                content = resp.read().decode("utf-8", errors="replace")
+                print(f"[HTTP] {method} {path} -> {resp.status} {content}", flush=True)
+        except urllib.error.URLError as exc:
+            print(f"[HTTP] {method} {path} -> error ({exc})", flush=True)
+
+    def main():
+        print("=== Inicio de simulacion de trafico benigno ===", flush=True)
+        resolve_names()
+        send_http("/docs/manual-update", method="GET")
+
+        for idx in range(1, PULSES + 1):
+            print(f"--- Pulso periodico {idx}/{PULSES} (espera {INTERVAL_SEC}s) ---", flush=True)
+            time.sleep(INTERVAL_SEC)
+            send_http(
+                "/telemetry/ping",
+                method="POST",
+                body={"session": "lab-triage-01", "pulse": idx, "mode": "benign"},
+            )
+
+        print("=== Fin de simulacion de trafico benigno ===", flush=True)
+
+    if __name__ == "__main__":
+        main()

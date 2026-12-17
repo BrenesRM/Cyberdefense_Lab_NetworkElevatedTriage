@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: triage-workbench
+  namespace: cyber-triage-lab
+  labels:
+    app: triage-workbench
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    # Contenedor sin privilegios para generacion de artefactos, analisis estatico y simulacion benigna
+    - name: analyzer
+      image: python:3.12-alpine
+      command: ["sh", "-c", "mkdir -p /work/artifacts && exec sleep infinity"]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "300m"
+          memory: "256Mi"
+      volumeMounts:
+        - name: scripts
+          mountPath: /scripts
+          readOnly: true
+        - name: workdir
+          mountPath: /work
+
+    # Sidecar de captura con capacidades minimas restringidas exclusivamente a NET_RAW y NET_ADMIN
+    - name: capturer
+      image: nicolaka/netshoot:v0.13
+      command: ["sh", "-c", "mkdir -p /work/captures && exec sleep infinity"]
+      securityContext:
+        runAsUser: 0
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+          add: ["NET_RAW", "NET_ADMIN"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "300m"
+          memory: "256Mi"
+      volumeMounts:
+        - name: workdir
+          mountPath: /work
+        - name: tmpdir
+          mountPath: /tmp
+
+  volumes:
+    - name: scripts
+      configMap:
+        name: lab-scripts
+    - name: workdir
+      emptyDir: {}
+    - name: tmpdir
+      emptyDir: {}
