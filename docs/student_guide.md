@@ -1,4 +1,4 @@
-# Student Guide: Kubernetes Elevated Triage Lab (EN)
+# Student Guide: Kubernetes Elevated Triage Lab
 
 ## 1. Lab Objective
 
@@ -55,7 +55,7 @@ kubectl -n cyber-triage-lab exec triage-workbench -c analyzer -- python3 /script
 ```bash
 mkdir output
 kubectl cp cyber-triage-lab/triage-workbench:/work/captures/triage_capture.pcapng output/triage_capture.pcapng -c capturer
-kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/manual_tecnico_v2.pdf output/manual_tecnico_v2.pdf -c analyzer
+kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/technical_manual_v2.pdf output/technical_manual_v2.pdf -c analyzer
 kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/static_report.txt output/static_report.txt -c analyzer
 ```
 

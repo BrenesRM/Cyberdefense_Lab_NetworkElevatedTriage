@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arquitectura y Diseño — ISO/IEC/IEEE 42010 & ARCADIA (Mermaid) | Cyber Triage Lab</title>
+  <title>Architecture &amp; Design — ISO/IEC/IEEE 42010 &amp; ARCADIA (Mermaid) | Cyber Triage Lab</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -233,52 +233,52 @@
   <div class="hero-inner">
     <div class="badges">
       <span class="badge">ISO/IEC/IEEE 42010</span>
-      <span class="badge">Metodología ARCADIA</span>
+      <span class="badge">ARCADIA Methodology</span>
       <span class="badge">MITRE ATT&amp;CK + D3FEND</span>
-      <span class="badge">100% Diagramas Mermaid</span>
-      <span class="badge">Kubernetes · Ciberdefensa</span>
+      <span class="badge">100% Mermaid Diagrams</span>
+      <span class="badge">Kubernetes · Cyberdefense</span>
     </div>
-    <h1>Documento de Arquitectura y Diseño — Laboratorio de Triage Elevado</h1>
-    <p>Descripción arquitectónica multiperspectiva (OA · SA · LA · PA · EPBS) con diagramas, flujos y máquinas de estado exclusivamente en Mermaid para prácticas universitarias en Kubernetes.</p>
+    <h1>Architecture &amp; Design Document — Elevated Triage Lab</h1>
+    <p>Multi-perspective architectural description (OA · SA · LA · PA · EPBS) with diagrams, workflows, state machines, and Threat-Informed Defense mappings rendered in Mermaid for university Kubernetes labs.</p>
     <div class="hero-meta">
-      <div><strong>Sistema de Interés:</strong> <code>cyber-triage-lab</code></div>
-      <div><strong>Versión:</strong> 1.1</div>
-      <div><strong>Clúster validado:</strong> Kubernetes v1.36.1</div>
-      <div><strong>Idiomas:</strong> ES / EN</div>
-      <button class="btn-print" onclick="prepareAndPrint()">Imprimir / Exportar PDF</button>
+      <div><strong>System of Interest:</strong> <code>cyber-triage-lab</code></div>
+      <div><strong>Version:</strong> 1.2</div>
+      <div><strong>Validated Cluster:</strong> Kubernetes v1.36.1</div>
+      <div><strong>Language:</strong> English</div>
+      <button class="btn-print" onclick="prepareAndPrint()">Print / Export PDF</button>
     </div>
   </div>
 </header>
 
-<nav class="nav-wrap" aria-label="Vistas de Arquitectura">
+<nav class="nav-wrap" aria-label="Architecture Views">
   <div class="nav-tabs">
-    <button class="tab-btn active" data-tab="iso">1. ISO 42010 &amp; Puente ARCADIA</button>
-    <button class="tab-btn" data-tab="oa-sa">2. OA, SA &amp; Máquina de Estados</button>
-    <button class="tab-btn" data-tab="la-pa">3. LA &amp; PA (Lógica / Física K8s)</button>
-    <button class="tab-btn" data-tab="adrs">4. EPBS, ADRs &amp; Pedagogía</button>
+    <button class="tab-btn active" data-tab="iso">1. ISO 42010 &amp; ARCADIA Bridge</button>
+    <button class="tab-btn" data-tab="oa-sa">2. OA, SA &amp; State Machine</button>
+    <button class="tab-btn" data-tab="la-pa">3. LA &amp; PA (Logical / Physical K8s)</button>
+    <button class="tab-btn" data-tab="adrs">4. EPBS, ADRs &amp; Pedagogy</button>
     <button class="tab-btn" data-tab="mitre">5. MITRE ATT&amp;CK &amp; D3FEND</button>
   </div>
 </nav>
 
 <main>
   <section class="kpi-strip">
-    <div class="kpi"><div class="num">5 Capas</div><div class="lbl">ARCADIA completas (OA → EPBS)</div></div>
-    <div class="kpi"><div class="num">8 Diagramas</div><div class="lbl">100% Mermaid (Flujo, Secuencia, Estado, MITRE)</div></div>
-    <div class="kpi"><div class="num">3 Políticas</div><div class="lbl">NetworkPolicy default-deny</div></div>
-    <div class="kpi"><div class="num">142 Paquetes</div><div class="lbl">Captura piloto validada (.pcapng)</div></div>
-    <div class="kpi"><div class="num">0% Externo</div><div class="lbl">Tráfico hacia Internet bloqueado</div></div>
+    <div class="kpi"><div class="num">5 Layers</div><div class="lbl">Complete ARCADIA (OA → EPBS)</div></div>
+    <div class="kpi"><div class="num">8 Diagrams</div><div class="lbl">100% Mermaid (Flow, Sequence, State, MITRE)</div></div>
+    <div class="kpi"><div class="num">3 Policies</div><div class="lbl">Default-deny NetworkPolicies</div></div>
+    <div class="kpi"><div class="num">142 Packets</div><div class="lbl">Validated pilot capture (.pcapng)</div></div>
+    <div class="kpi"><div class="num">0% External</div><div class="lbl">Internet egress traffic blocked</div></div>
   </section>
 
   <!-- PANEL 1: ISO 42010 -->
   <section id="iso" class="panel active">
     <div class="card">
-      <h2><span class="tag tag-blue">ISO/IEC/IEEE 42010</span> Puente ISO 42010 ↔ ARCADIA</h2>
-      <p class="subtitle">Correspondencia estructural entre la descripción arquitectónica ISO 42010 y las cinco perspectivas de ARCADIA.</p>
+      <h2><span class="tag tag-blue">ISO/IEC/IEEE 42010</span> ISO 42010 ↔ ARCADIA Bridge</h2>
+      <p class="subtitle">Structural correspondence between the ISO 42010 architecture description framework and the five ARCADIA perspectives.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart TD
     ISO["ISO/IEC/IEEE 42010: Architecture Description"]
-    ST["Stakeholders y Concerns"]
+    ST["Stakeholders &amp; Concerns"]
     VP["Architecture Viewpoints"]
     AD["Architecture Rationale (ADRs)"]
 
@@ -296,16 +296,16 @@ flowchart TD
     </div>
 
     <div class="card">
-      <h2>Stakeholders y Concerns (ISO 42010 §5.3)</h2>
+      <h2>Stakeholders &amp; Concerns (ISO 42010 §5.3)</h2>
       <table>
         <thead>
-          <tr><th>Stakeholder</th><th>Concerns Principales</th><th>Vista Primaria</th></tr>
+          <tr><th>Stakeholder</th><th>Key Concerns</th><th>Primary View</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Docente</strong></td><td>Reproducibilidad rápida, seguridad 100% benigna y documentación bilingüe (ES/EN).</td><td>OA · SA · EPBS</td></tr>
-          <tr><td><strong>Estudiante</strong></td><td>Observabilidad clara en Wireshark local y criterios comprensibles de triage defensivo.</td><td>OA · SA · LA</td></tr>
-          <tr><td><strong>Admin K8s / Seguridad</strong></td><td>Contención de red (<em>default-deny</em>), contenedores sin <code>root</code> y cero tráfico externo.</td><td>LA · PA</td></tr>
-          <tr><td><strong>Coordinación Académica</strong></td><td>Coherencia entre objetivos curriculares, laboratorio práctico y controles defensivos.</td><td>OA · Alineación</td></tr>
+          <tr><td><strong>Instructor</strong></td><td>Fast classroom reproducibility, 100% benign safety, and Threat-Informed Defense alignment.</td><td>OA · SA · EPBS</td></tr>
+          <tr><td><strong>Student</strong></td><td>Clear observability in local Wireshark and objective defensive triage criteria.</td><td>OA · SA · LA</td></tr>
+          <tr><td><strong>K8s / Security Admin</strong></td><td>Default-deny network containment, non-<code>root</code> containers, and zero external traffic.</td><td>LA · PA</td></tr>
+          <tr><td><strong>Academic Coordinator</strong></td><td>Coherence between curricular learning outcomes, hands-on practice, and defensive frameworks.</td><td>OA · Alignment</td></tr>
         </tbody>
       </table>
     </div>
@@ -314,66 +314,66 @@ flowchart TD
   <!-- PANEL 2: OA, SA & STATE MACHINE -->
   <section id="oa-sa" class="panel">
     <div class="card">
-      <h2><span class="tag tag-teal">ARCADIA · OA</span> Análisis Operacional y Capacidades</h2>
-      <p class="subtitle">Relación entre actores del aula y capacidades operacionales perseguidas por el laboratorio.</p>
+      <h2><span class="tag tag-teal">ARCADIA · OA</span> Operational Analysis &amp; Capabilities</h2>
+      <p class="subtitle">Relationship between classroom actors and the operational capabilities delivered by the lab.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart LR
-    DOC["Docente (Supervisa lab)"] -->|"Provisiona entorno aislado"| CAP1["Capacidad: Laboratorio Reproducible y Benigno"]
-    EST["Estudiante (Ejecuta triage ES/EN)"] -->|"Inspecciona artefacto y trafico"| CAP2["Capacidad: Correlacion Estatica y de Red"]
-    EST -->|"Emite veredicto defensivo"| CAP3["Capacidad: Decision de Triage y Controles"]
-    SEC["Administrador K8s (Contencion)"] -->|"Verifica aislamiento"| CAP1
+    DOC["Instructor (Supervises lab)"] -->|"Provisions isolated environment"| CAP1["Capability: Reproducible Benign Lab"]
+    EST["Student (Runs triage)"] -->|"Inspects artifact &amp; traffic"| CAP2["Capability: Static &amp; Network Correlation"]
+    EST -->|"Issues defensive verdict"| CAP3["Capability: Triage Decision &amp; Controls"]
+    SEC["K8s Administrator (Containment)"] -->|"Verifies isolation"| CAP1
         </pre>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="tag tag-teal">ARCADIA · SA</span> Secuencia de Interacción y Frontera del Sistema</h2>
-      <p class="subtitle">Flujo entre el clúster Kubernetes aislado y la estación local externa con Wireshark.</p>
+      <h2><span class="tag tag-teal">ARCADIA · SA</span> Interaction Sequence &amp; System Boundary</h2>
+      <p class="subtitle">Workflow spanning the isolated Kubernetes cluster and the local external workstation running Wireshark.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 sequenceDiagram
-    actor Estudiante
-    participant K8s as "Cluster Kubernetes (cyber-triage-lab)"
-    participant Analyzer as "Funcion: Analisis y Simulacion"
-    participant Capturer as "Funcion: Captura de Red"
-    participant Receiver as "Funcion: Receptor Interno"
-    participant WS as "Wireshark Local (Externo)"
+    actor Student
+    participant K8s as "Kubernetes Cluster (cyber-triage-lab)"
+    participant Analyzer as "Function: Analysis &amp; Simulation"
+    participant Capturer as "Function: Packet Capture"
+    participant Receiver as "Function: Internal Receiver"
+    participant WS as "Local Wireshark (External)"
 
-    Estudiante->>K8s: kubectl apply -f k8s/
-    Estudiante->>Analyzer: Generar PDF benigno y reporte estatico
-    Estudiante->>Capturer: Iniciar captura tshark (.pcapng)
-    Estudiante->>Analyzer: Ejecutar simulacion DNS/HTTP interna
+    Student->>K8s: kubectl apply -f k8s/
+    Student->>Analyzer: Generate benign PDF &amp; static report
+    Student->>Capturer: Start tshark capture (.pcapng)
+    Student->>Analyzer: Run internal DNS/HTTP simulation
     Analyzer->>Receiver: GET /docs/manual-update + POST /telemetry/ping
-    Capturer-->>Capturer: Persistir tramas en volumen compartido
-    Estudiante->>K8s: kubectl cp (extraer .pcapng y reportes)
-    Estudiante->>WS: Abrir triage_capture.pcapng y emitir veredicto
+    Capturer-->>Capturer: Persist frames in shared volume
+    Student->>K8s: kubectl cp (extract .pcapng &amp; reports)
+    Student->>WS: Open triage_capture.pcapng &amp; issue verdict
         </pre>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="tag tag-blue">Máquina de Estados</span> Ciclo de Vida del Laboratorio y Decisión de Triage</h2>
-      <p class="subtitle">Transiciones de estado desde el aprovisionamiento declarativo hasta la clasificación defensiva y limpieza.</p>
+      <h2><span class="tag tag-blue">State Machine</span> Lab Lifecycle &amp; Triage Decision</h2>
+      <p class="subtitle">State transitions from declarative provisioning through defensive classification and ephemeral cleanup.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 stateDiagram-v2
-    [*] --> Provisionado: kubectl apply -f k8s/
-    Provisionado --> ArtefactoGenerado: generate_artifact.py
-    ArtefactoGenerado --> TriageEstatico: static_triage.py
-    TriageEstatico --> CapturaActiva: tshark -w .pcapng
-    CapturaActiva --> SimulacionCompleta: simulate_traffic.py
-    SimulacionCompleta --> EvidenciaExtraida: kubectl cp
-    EvidenciaExtraida --> AnalisisWireshark: Abrir .pcapng local
+    [*] --> Provisioned: kubectl apply -f k8s/
+    Provisioned --> ArtifactGenerated: generate_artifact.py
+    ArtifactGenerated --> StaticTriage: static_triage.py
+    StaticTriage --> CaptureActive: tshark -w .pcapng
+    CaptureActive --> SimulationComplete: simulate_traffic.py
+    SimulationComplete --> EvidenceExtracted: kubectl cp
+    EvidenceExtracted --> WiresharkAnalysis: Open local .pcapng
 
-    AnalisisWireshark --> FalsoPositivo: Solo ruido esperado
-    AnalisisWireshark --> TriageElevado: Senales estructurales + red atipica
-    AnalisisWireshark --> EscalacionDFIR: Riesgo critico confirmado
+    WiresharkAnalysis --> FalsePositive: Expected baseline noise only
+    WiresharkAnalysis --> ElevatedTriage: Structural markers + atypical network
+    WiresharkAnalysis --> EscalateDFIR: Confirmed critical risk
 
-    FalsoPositivo --> Limpieza: kubectl delete ns
-    TriageElevado --> Limpieza: kubectl delete ns
-    EscalacionDFIR --> Limpieza: kubectl delete ns
-    Limpieza --> [*]
+    FalsePositive --> Cleanup: kubectl delete ns
+    ElevatedTriage --> Cleanup: kubectl delete ns
+    EscalateDFIR --> Cleanup: kubectl delete ns
+    Cleanup --> [*]
         </pre>
       </div>
     </div>
@@ -382,60 +382,60 @@ stateDiagram-v2
   <!-- PANEL 3: LA & PA -->
   <section id="la-pa" class="panel">
     <div class="card">
-      <h2><span class="tag tag-violet">ARCADIA · LA</span> Arquitectura Lógica y Zonas de Contención</h2>
-      <p class="subtitle">Separación de responsabilidades entre ejecución benigna, captura de paquetes y estación analítica externa.</p>
+      <h2><span class="tag tag-violet">ARCADIA · LA</span> Logical Architecture &amp; Containment Zones</h2>
+      <p class="subtitle">Separation of responsibilities across benign execution, packet capture, and external analytic workstation.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart TD
-    subgraph Z1["Zona de Contencion Logica (Aislamiento Total)"]
-        POL["Politica de Aislamiento de Red"]
-        CFG["Repositorio de Scripts Benignos"]
-        GEN["Generador y Analizador Estatico"]
-        SIM["Simulador de Trafico Controlado"]
-        CAP["Motor de Captura de Paquetes"]
-        REC["Receptor HTTP Interno"]
-        STO["Almacenamiento Efimero Compartido"]
+    subgraph Z1["Logical Containment Zone (Full Isolation)"]
+        POL["Network Isolation Policy"]
+        CFG["Benign Scripts Repository"]
+        GEN["Generator &amp; Static Analyzer"]
+        SIM["Controlled Traffic Simulator"]
+        CAP["Packet Capture Engine"]
+        REC["Internal HTTP Receiver"]
+        STO["Shared Ephemeral Storage"]
 
         CFG --> GEN
         CFG --> SIM
         CFG --> REC
         GEN --> STO
         CAP --> STO
-        SIM -->|"Consultas DNS internas + HTTP"| REC
-        POL -.->|"Restringe egress/ingress"| SIM
-        POL -.->|"Restringe egress/ingress"| REC
+        SIM -->|"Internal DNS queries + HTTP"| REC
+        POL -.->|"Restricts egress/ingress"| SIM
+        POL -.->|"Restricts egress/ingress"| REC
     end
 
-    subgraph Z2["Estacion de Trabajo Externa"]
-        WIR["Herramienta Externa: Wireshark"]
+    subgraph Z2["External Workstation"]
+        WIR["External Tool: Wireshark"]
     end
 
-    STO -->|"Extraccion controlada (kubectl cp)"| WIR
+    STO -->|"Controlled extraction (kubectl cp)"| WIR
         </pre>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="tag tag-amber">ARCADIA · PA</span> Arquitectura Física en Kubernetes</h2>
-      <p class="subtitle">Despliegue concreto de Pods, Sidecar de captura con mínimo privilegio, políticas de red y volúmenes.</p>
+      <h2><span class="tag tag-amber">ARCADIA · PA</span> Physical Architecture in Kubernetes</h2>
+      <p class="subtitle">Concrete deployment of Pods, least-privilege capture sidecar, NetworkPolicies, and ephemeral volumes.</p>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart TD
-    subgraph NODE["Nodo Kubernetes (docker-desktop / kind / k3s)"]
+    subgraph NODE["Kubernetes Node (docker-desktop / kind / k3s)"]
         DNS["kube-system: CoreDNS (UDP/TCP 53)"]
 
         subgraph NS["Namespace: cyber-triage-lab (NetworkPolicy default-deny-all)"]
             CM["ConfigMap: lab-scripts"]
 
             subgraph POD1["Pod: triage-workbench (fsGroup: 1000)"]
-                C1["Contenedor: analyzer (python:3.12-alpine, UID 1000, drop ALL)"]
-                C2["Contenedor: capturer (netshoot:v0.13, NET_RAW + NET_ADMIN)"]
+                C1["Container: analyzer (python:3.12-alpine, UID 1000, drop ALL)"]
+                C2["Container: capturer (netshoot:v0.13, NET_RAW + NET_ADMIN)"]
                 VOL["Volume emptyDir: /work (artifacts + captures)"]
                 C1 --- VOL
                 C2 --- VOL
             end
 
-            SVC["Service ClusterIP: benign-receiver:8080"]
+            SVC["ClusterIP Service: benign-receiver:8080"]
             POD2["Deployment: benign-receiver (python:3.12-alpine, UID 1000, drop ALL)"]
 
             CM -.->|"mount /scripts (ro)"| C1
@@ -446,16 +446,16 @@ flowchart TD
         end
     end
 
-    WS["Estacion Local: Wireshark"]
+    WS["Local Workstation: Wireshark"]
     VOL -->|"kubectl cp (.pcapng / .pdf / .txt)"| WS
         </pre>
       </div>
 
       <div class="grid-4" style="margin-top:14px;">
-        <div class="mini-card"><h3>Seccomp &amp; Non-Root</h3><p><code>RuntimeDefault</code> y UID 1000 en <code>analyzer</code> y <code>benign-receiver</code>.</p></div>
-        <div class="mini-card"><h3>RootFS Solo Lectura</h3><p><code>readOnlyRootFilesystem: true</code> en todos los contenedores.</p></div>
-        <div class="mini-card"><h3>Sin Token K8s API</h3><p><code>automountServiceAccountToken: false</code> para reducir superficie.</p></div>
-        <div class="mini-card"><h3>Nota CNI de Aula</h3><p>Usar Calico o Cilium para enforcement estricto de <code>NetworkPolicy</code>.</p></div>
+        <div class="mini-card"><h3>Seccomp &amp; Non-Root</h3><p><code>RuntimeDefault</code> and UID 1000 on <code>analyzer</code> and <code>benign-receiver</code>.</p></div>
+        <div class="mini-card"><h3>Read-Only RootFS</h3><p><code>readOnlyRootFilesystem: true</code> across all containers.</p></div>
+        <div class="mini-card"><h3>No K8s API Token</h3><p><code>automountServiceAccountToken: false</code> to minimize attack surface.</p></div>
+        <div class="mini-card"><h3>Classroom CNI Note</h3><p>Use Calico or Cilium for strict kernel-level <code>NetworkPolicy</code> enforcement.</p></div>
       </div>
     </div>
   </section>
@@ -463,66 +463,66 @@ flowchart TD
   <!-- PANEL 4: EPBS, ADRs & PEDAGOGY -->
   <section id="adrs" class="panel">
     <div class="card">
-      <h2><span class="tag tag-violet">ARCADIA · EPBS</span> Estructura de Desglose de Producto</h2>
+      <h2><span class="tag tag-violet">ARCADIA · EPBS</span> End Product Breakdown Structure</h2>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart LR
     ROOT["EPBS: Cyber Triage Lab"]
-    ROOT --> CI1["CI-01: Aislamiento K8s (00-namespace, 01-networkpolicy)"]
-    ROOT --> CI2["CI-02: Logica Benigna (02-configmap-scripts)"]
-    ROOT --> CI3["CI-03: Cargas de Trabajo (03-receiver, 04-triage-workbench)"]
-    ROOT --> CI4["CI-04: Guias y Arquitectura (ES, EN, ISO 42010/ARCADIA)"]
-    ROOT --> CI5["CI-05: Evidencia Piloto (.pcapng, .pdf, .txt)"]
+    ROOT --> CI1["CI-01: K8s Isolation (00-namespace, 01-networkpolicy)"]
+    ROOT --> CI2["CI-02: Benign Logic (02-configmap-scripts)"]
+    ROOT --> CI3["CI-03: Workloads (03-receiver, 04-triage-workbench)"]
+    ROOT --> CI4["CI-04: Guides, MITRE &amp; Architecture (ISO 42010/ARCADIA)"]
+    ROOT --> CI5["CI-05: Pilot Evidence (.pcapng, .pdf, .txt)"]
         </pre>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="tag tag-violet">ISO 42010 Rationale</span> Decisiones de Arquitectura (ADRs)</h2>
+      <h2><span class="tag tag-violet">ISO 42010 Rationale</span> Architecture Decision Records (ADRs)</h2>
       <div class="grid-2">
         <div class="mini-card">
-          <h3>ADR-01 · Sidecar de Captura Separado</h3>
-          <p>Aísla <code>NET_RAW</code> y <code>NET_ADMIN</code> exclusivamente en <code>capturer</code> compartiendo el namespace de red del Pod, manteniendo a <code>analyzer</code> sin privilegios.</p>
+          <h3>ADR-01 · Dedicated Capture Sidecar</h3>
+          <p>Scopes <code>NET_RAW</code> and <code>NET_ADMIN</code> exclusively to <code>capturer</code> sharing the Pod's network namespace, keeping <code>analyzer</code> strictly unprivileged.</p>
         </div>
         <div class="mini-card">
-          <h3>ADR-02 · Scripts vía ConfigMap (Python stdlib)</h3>
-          <p>Elimina builds personalizados y dependencias externas, permitiendo despliegue inmediato en aulas con conectividad restringida.</p>
+          <h3>ADR-02 · Scripts via ConfigMap (Python stdlib)</h3>
+          <p>Eliminates custom image builds and external dependencies, enabling instant deployment in air-gapped or restricted classroom networks.</p>
         </div>
         <div class="mini-card">
-          <h3>ADR-03 · Wireshark Exclusivamente Externo</h3>
-          <p>Evita exponer interfaces gráficas dentro del clúster y replica el flujo real de análisis sobre capturas <code>.pcapng</code> extraídas.</p>
+          <h3>ADR-03 · External Wireshark Only</h3>
+          <p>Avoids exposing GUI/X11 sessions inside Kubernetes and replicates authentic SOC workflows on extracted <code>.pcapng</code> files.</p>
         </div>
         <div class="mini-card">
-          <h3>ADR-04 · Contención Declarativa Default-Deny</h3>
-          <p>Codifica el aislamiento de red como manifiesto auditable en Git, dejando explícita la necesidad de un CNI con enforcement en aula.</p>
+          <h3>ADR-04 · Declarative Default-Deny Containment</h3>
+          <p>Encodes network isolation as Git-auditable manifests while explicitly documenting policy-enforcing CNI requirements for classrooms.</p>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Alineación Pedagógica</h2>
+      <h2>Pedagogical Alignment</h2>
       <table>
         <thead>
-          <tr><th>Resultado de Aprendizaje</th><th>Capa ARCADIA</th><th>Artefacto / CI (EPBS)</th><th>Enfoque Defensivo</th></tr>
+          <tr><th>Learning Outcome</th><th>ARCADIA Layer</th><th>Artifact / CI (EPBS)</th><th>Defensive Focus</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>Detectar señales estructurales en documentos sin firma maliciosa</td>
+            <td>Detect structural indicators in documents with no malware signature</td>
             <td>SA / LA</td>
-            <td><code>02-configmap-scripts.yaml</code> → <code>manual_tecnico_v2.pdf</code></td>
-            <td>Inspección de objetos activos y restricciones en visores de PDF.</td>
+            <td><code>02-configmap-scripts.yaml</code> → <code>technical_manual_v2.pdf</code></td>
+            <td>Active PDF object inspection (<code>D3-FCR</code>) and viewer hardening (<code>D3-ACH</code>).</td>
           </tr>
           <tr>
-            <td>Correlacionar tráfico DNS y HTTP interno frente al ruido de protocolo</td>
+            <td>Correlate internal DNS and HTTP traffic against baseline protocol noise</td>
             <td>LA / PA</td>
             <td><code>04-triage-lab-pod.yaml</code> → <code>triage_capture.pcapng</code></td>
-            <td>Monitoreo de <code>NXDOMAIN</code> y políticas de salida estrictas.</td>
+            <td><code>NXDOMAIN</code> monitoring (<code>D3-DTA</code>) and strict egress filtering (<code>D3-OTF</code>).</td>
           </tr>
           <tr>
-            <td>Emitir un veredicto fundado de triage en contexto internacional (ES/EN)</td>
+            <td>Substantiate a Threat-Informed Defense triage verdict</td>
             <td>OA / EPBS</td>
-            <td><code>guia_estudiantes_es.md</code> · <code>student_guide_en.md</code></td>
-            <td>Clasificación proporcional (Falso Positivo / Triage Elevado / DFIR).</td>
+            <td><code>student_guide.md</code> · <code>mitre_attack_d3fend.md</code></td>
+            <td>Proportional classification (False Positive / Elevated Triage / DFIR).</td>
           </tr>
         </tbody>
       </table>
@@ -532,73 +532,73 @@ flowchart LR
   <!-- PANEL 5: MITRE ATT&CK & D3FEND -->
   <section id="mitre" class="panel">
     <div class="card">
-      <h2><span class="tag tag-teal">Threat-Informed Defense</span> Qué son MITRE ATT&amp;CK y MITRE D3FEND y qué valor aportan</h2>
-      <p class="subtitle">Puente conceptual entre comportamientos adversarios simulados (ATT&amp;CK) y contramedidas defensivas (D3FEND) a través de los artefactos digitales del laboratorio.</p>
+      <h2><span class="tag tag-teal">Threat-Informed Defense</span> What MITRE ATT&amp;CK &amp; MITRE D3FEND Are and Their Value</h2>
+      <p class="subtitle">Conceptual bridge connecting simulated adversary behaviors (ATT&amp;CK) to defensive countermeasures (D3FEND) via the lab's shared digital artifacts.</p>
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="mini-card">
-          <h3>MITRE ATT&amp;CK® (Comportamiento Adversario)</h3>
-          <p>Base de conocimiento estándar de <strong>Tácticas</strong> (<em>por qué</em>) y <strong>Técnicas</strong> (<em>cómo</em>). En este entorno 100% benigno ofrece vocabulario SOC/DFIR para clasificar los marcadores simulados del PDF y del tráfico interno.</p>
+          <h3>MITRE ATT&amp;CK® (Adversary Behavior)</h3>
+          <p>Standard knowledge base of adversary <strong>Tactics</strong> (<em>why</em>) and <strong>Techniques</strong> (<em>how</em>). In this 100% benign environment, it provides a shared SOC/DFIR vocabulary to classify simulated PDF and internal network indicators.</p>
         </div>
         <div class="mini-card">
-          <h3>MITRE D3FEND™ (Contramedidas Defensivas)</h3>
-          <p>Grafo de conocimiento de controles defensivos (<em>Harden, Detect, Isolate, Evict</em>) conectados a ATT&amp;CK mediante <strong>Artefactos Digitales</strong> compartidos (objetos PDF, DNS, HTTP y contenedores K8s).</p>
+          <h3>MITRE D3FEND™ (Defensive Countermeasures)</h3>
+          <p>Knowledge graph of defensive controls (<em>Harden, Detect, Isolate, Evict</em>) linked directly to ATT&amp;CK through shared <strong>Digital Artifacts</strong> (PDF objects, DNS queries, HTTP headers, and K8s containers).</p>
         </div>
       </div>
       <div class="mermaid-box">
         <pre class="mermaid">
 flowchart LR
-    ATT["MITRE ATT&amp;CK (Simulado / Mitigado): T1204.002, T1059.007, T1071.001, T1071.004"]
-    ART["Artefactos Digitales del Lab: PDF (/OpenAction, /JS, /URI), DNS (NXDOMAIN), HTTP (:8080), Pods K8s"]
-    DEF["MITRE D3FEND (Contramedidas ARCADIA): Harden, Detect, Isolate, Evict"]
+    ATT["MITRE ATT&amp;CK (Simulated / Mitigated): T1204.002, T1059.007, T1071.001, T1071.004"]
+    ART["Lab Digital Artifacts: PDF (/OpenAction, /JS, /URI), DNS (NXDOMAIN), HTTP (:8080), K8s Pods"]
+    DEF["MITRE D3FEND (ARCADIA Countermeasures): Harden, Detect, Isolate, Evict"]
 
-    ATT -->|"Genera indicadores observables en"| ART
-    DEF -->|"Endurece, detecta, aisla o expulsa via"| ART
+    ATT -->|"Generates observable indicators in"| ART
+    DEF -->|"Hardens, detects, isolates, or evicts via"| ART
         </pre>
       </div>
       <div class="grid-4" style="margin-top:14px;">
-        <div class="mini-card"><h3>Lenguaje SOC Común</h3><p>Sustituye notas informales por IDs estándar de técnicas y controles.</p></div>
-        <div class="mini-card"><h3>Más Allá de Firmas</h3><p>Demuestra el valor de <code>D3-FCR</code> y <code>D3-DTA</code> cuando <code>D3-FH</code> no alerta.</p></div>
-        <div class="mini-card"><h3>Trazabilidad K8s</h3><p>Vincula <code>NetworkPolicy</code>, <code>seccomp</code> y sidecar con <code>D3-NI</code>, <code>D3-SCF</code> y <code>D3-EI</code>.</p></div>
-        <div class="mini-card"><h3>Veredicto Objetivo</h3><p>Calibra <em>Falso Positivo</em> vs <em>Triage Elevado</em> vs <em>DFIR</em> con evidencia correlacionada.</p></div>
+        <div class="mini-card"><h3>Common SOC Language</h3><p>Replaces informal notes with industry-standard technique and control IDs.</p></div>
+        <div class="mini-card"><h3>Beyond Signatures</h3><p>Shows the value of <code>D3-FCR</code> and <code>D3-DTA</code> when <code>D3-FH</code> hash checks are clean.</p></div>
+        <div class="mini-card"><h3>K8s Traceability</h3><p>Maps <code>NetworkPolicy</code>, <code>seccomp</code>, and sidecars directly to <code>D3-NI</code>, <code>D3-SCF</code>, and <code>D3-EI</code>.</p></div>
+        <div class="mini-card"><h3>Objective Verdicts</h3><p>Calibrates <em>False Positive</em> vs. <em>Elevated Triage</em> vs. <em>DFIR</em> using correlated evidence.</p></div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span class="tag tag-blue">Ciclo Completo</span> Cómo funcionan ATT&amp;CK y D3FEND en cada fase del laboratorio</h2>
+      <h2><span class="tag tag-blue">Full Lifecycle</span> How ATT&amp;CK &amp; D3FEND Work in Each Lab Phase</h2>
       <table>
         <thead>
-          <tr><th>Fase del Laboratorio</th><th>Capa ARCADIA</th><th>MITRE ATT&amp;CK (Simulado / Mitigado)</th><th>MITRE D3FEND (Cómo opera)</th></tr>
+          <tr><th>Lab Phase</th><th>ARCADIA Layer</th><th>MITRE ATT&amp;CK (Simulated / Mitigated)</th><th>MITRE D3FEND (How It Operates)</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Provisión y Endurecimiento</strong><br/><code>kubectl apply -f k8s/</code></td>
+            <td><strong>1. Provision &amp; Harden</strong><br/><code>kubectl apply -f k8s/</code></td>
             <td>PA / LA</td>
-            <td>Mitiga <code>T1611</code> (Escape al Host), <code>T1552.007</code> (Container API), <code>T1048</code> (Exfiltración)</td>
-            <td><strong>Isolate &amp; Harden:</strong> <code>D3-NI</code> (<code>default-deny-all</code>), <code>D3-OTF</code>/<code>D3-ITF</code>, <code>D3-EI</code> (sidecar), <code>D3-SCF</code> (<code>seccomp</code>), <code>D3-LFP</code> (RootFS RO)</td>
+            <td>Mitigates <code>T1611</code> (Escape to Host), <code>T1552.007</code> (Container API), <code>T1048</code> (Exfiltration)</td>
+            <td><strong>Isolate &amp; Harden:</strong> <code>D3-NI</code> (<code>default-deny-all</code>), <code>D3-OTF</code>/<code>D3-ITF</code>, <code>D3-EI</code> (sidecar), <code>D3-SCF</code> (<code>seccomp</code>), <code>D3-LFP</code> (RO RootFS)</td>
           </tr>
           <tr>
-            <td><strong>2. Artefacto y Triage Estático</strong><br/><code>generate_artifact.py</code> / <code>static_triage.py</code></td>
+            <td><strong>2. Artifact &amp; Static Triage</strong><br/><code>generate_artifact.py</code> / <code>static_triage.py</code></td>
             <td>SA / LA</td>
-            <td>Simula <code>T1566.001</code>, <code>T1204.002</code> (<code>/OpenAction</code>), <code>T1059.007</code> (<code>/JavaScript</code>), <code>T1036</code> (metadatos)</td>
-            <td><strong>Detect:</strong> <code>D3-FH</code> (hashes MD5/SHA-256) y <code>D3-FCR</code> (inspección estructural de etiquetas PDF y <code>/URI</code>)</td>
+            <td>Simulates <code>T1566.001</code>, <code>T1204.002</code> (<code>/OpenAction</code>), <code>T1059.007</code> (<code>/JavaScript</code>), <code>T1036</code> (metadata)</td>
+            <td><strong>Detect:</strong> <code>D3-FH</code> (MD5/SHA-256 hashing) and <code>D3-FCR</code> (structural inspection of PDF tags and <code>/URI</code>)</td>
           </tr>
           <tr>
-            <td><strong>3. Captura y Simulación de Red</strong><br/><code>tshark</code> / <code>simulate_traffic.py</code></td>
+            <td><strong>3. Capture &amp; Network Simulation</strong><br/><code>tshark</code> / <code>simulate_traffic.py</code></td>
             <td>LA / PA</td>
-            <td>Simula <code>T1071.004</code>/<code>T1568</code> (<code>NXDOMAIN</code>), <code>T1105</code> (<code>GET /docs/manual-update</code>), <code>T1071.001</code> (<code>POST /telemetry/ping</code>), <code>T1571</code> (<code>:8080</code>)</td>
-            <td><strong>Detect &amp; Isolate:</strong> <code>D3-DTA</code> (captura <code>.pcapng</code> en <code>capturer</code>) contenida por <code>D3-OTF</code>/<code>D3-ITF</code></td>
+            <td>Simulates <code>T1071.004</code>/<code>T1568</code> (<code>NXDOMAIN</code>), <code>T1105</code> (<code>GET /docs/manual-update</code>), <code>T1071.001</code> (<code>POST /telemetry/ping</code>), <code>T1571</code> (<code>:8080</code>)</td>
+            <td><strong>Detect &amp; Isolate:</strong> <code>D3-DTA</code> (<code>.pcapng</code> capture in <code>capturer</code>) contained by <code>D3-OTF</code>/<code>D3-ITF</code></td>
           </tr>
           <tr>
-            <td><strong>4. Extracción y Correlación</strong><br/><code>kubectl cp</code> + Wireshark</td>
+            <td><strong>4. Extraction &amp; Correlation</strong><br/><code>kubectl cp</code> + Wireshark</td>
             <td>SA / OA</td>
-            <td>Correlación entre tácticas (Ejecución → C2) separando ruido base de anomalías</td>
-            <td><strong>Detect:</strong> <code>D3-DTA</code> (<code>dns.flags.rcode == 3</code>), <code>D3-PMAD</code> (<code>User-Agent</code>/cabeceras) y <code>D3-CSPP</code> (payloads y cadencia 2s)</td>
+            <td>Cross-tactic correlation (Execution → C2), separating baseline noise from anomalies</td>
+            <td><strong>Detect:</strong> <code>D3-DTA</code> (<code>dns.flags.rcode == 3</code>), <code>D3-PMAD</code> (<code>User-Agent</code>/headers), and <code>D3-CSPP</code> (payload &amp; 2s cadence)</td>
           </tr>
           <tr>
-            <td><strong>5. Veredicto, Controles y Limpieza</strong><br/>Informe + <code>kubectl delete</code></td>
+            <td><strong>5. Verdict, Controls &amp; Cleanup</strong><br/>Report + <code>kubectl delete</code></td>
             <td>OA / EPBS</td>
-            <td>Veredicto sustentado en <strong>Triage Elevado</strong> (indicadores confirmados sin payload ejecutable ni salida externa)</td>
-            <td><strong>Harden, Isolate &amp; Evict:</strong> <code>D3-ACH</code> (visores PDF), <code>D3-DNSAL</code>/<code>D3-DNSDL</code>, <code>D3-OTF</code> en CNI y <code>D3-PT</code> (destrucción limpia del Namespace)</td>
+            <td>Verdict calibrated as <strong>Elevated Triage</strong> (confirmed markers without executable payload or external reachout)</td>
+            <td><strong>Harden, Isolate &amp; Evict:</strong> <code>D3-ACH</code> (PDF viewers), <code>D3-DNSAL</code>/<code>D3-DNSDL</code>, CNI <code>D3-OTF</code>, and <code>D3-PT</code> (clean Namespace teardown)</td>
           </tr>
         </tbody>
       </table>
@@ -607,7 +607,7 @@ flowchart LR
 </main>
 
 <footer>
-  Cyber Triage Lab · Documento de Arquitectura ISO/IEC/IEEE 42010 + ARCADIA (Mermaid) · Entorno 100% Benigno
+  Cyber Triage Lab · ISO/IEC/IEEE 42010 + ARCADIA Architecture Document (Mermaid) · 100% Benign Environment
 </footer>
 
 <script type="module">

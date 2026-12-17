@@ -1,31 +1,31 @@
-# Guía del Laboratorio: Análisis Estático y de Red (Triage Elevado)
+# Instructor & Classroom Lab Guide: Static & Network Analysis (Elevated Triage)
 
-## 1. Arquitectura y Aislamiento
+## 1. Architecture & Isolation
 
-Todos los componentes operan dentro del Namespace `cyber-triage-lab`:
+All lab components operate inside the `cyber-triage-lab` Namespace:
 
 ```mermaid
 flowchart TD
-    subgraph NS["Namespace: cyber-triage-lab (NetworkPolicy default-deny)"]
+    subgraph NS["Namespace: cyber-triage-lab (default-deny NetworkPolicy)"]
         subgraph POD["Pod: triage-workbench"]
-            AN["analyzer (Python, sin privilegios)"]
+            AN["analyzer (Python, unprivileged)"]
             CAP["capturer (tshark, NET_RAW + NET_ADMIN)"]
             VOL["Volume emptyDir (/work)"]
             AN --- VOL
             CAP --- VOL
         end
         REC["Service/Deployment: benign-receiver:8080"]
-        AN -->|"DNS CoreDNS + HTTP interno 8080"| REC
+        AN -->|"CoreDNS + Internal HTTP 8080"| REC
     end
-    WS["Estacion local: Wireshark (fuera del cluster)"]
+    WS["Local Workstation: Wireshark (outside cluster)"]
     VOL -->|"kubectl cp (.pcapng)"| WS
 ```
 
-> **Nota sobre CNI:** Las `NetworkPolicy` declaran *default-deny* en `egress`/`ingress`. Para bloqueo efectivo a nivel de red del kernel se requiere un CNI compatible (Calico o Cilium); en clústeres locales con `kindnet` (como Docker Desktop por defecto) las políticas se registran en la API pero no filtran paquetes hasta habilitar un CNI con soporte de políticas.
+> **CNI Note:** The `NetworkPolicy` manifests declare *default-deny* for both `egress` and `ingress`. For strict kernel-level network enforcement in a classroom cluster, use a NetworkPolicy-capable CNI such as **Calico** or **Cilium**; in local clusters using default `kindnet` (such as Docker Desktop), policies are registered in the API without dropping packets until an enforcing CNI is enabled.
 
 ---
 
-## 2. Despliegue en Kubernetes
+## 2. Kubernetes Deployment
 
 ```bash
 kubectl apply -f k8s/
@@ -34,81 +34,81 @@ kubectl -n cyber-triage-lab get pods,svc,networkpolicy
 
 ---
 
-## 3. Ejecución del Escenario Dentro del Pod
+## 3. Running the Scenario Inside the Pod
 
-1. **Generar el artefacto PDF benigno y ejecutar el triage estático:**
+1. **Generate the benign PDF artifact and run static triage:**
    ```bash
    kubectl -n cyber-triage-lab exec triage-workbench -c analyzer -- python3 /scripts/generate_artifact.py
    kubectl -n cyber-triage-lab exec triage-workbench -c analyzer -- python3 /scripts/static_triage.py
    ```
 
-2. **Iniciar la captura `.pcapng` en el contenedor `capturer` (duración acotada):**
+2. **Start the bounded `.pcapng` capture in the `capturer` container:**
    ```bash
    kubectl -n cyber-triage-lab exec triage-workbench -c capturer -- \
      tshark -i eth0 -a duration:20 -w /work/captures/triage_capture.pcapng
    ```
 
-3. **En paralelo, ejecutar la simulación de tráfico benigno en `analyzer`:**
+3. **In parallel, run the benign traffic simulator in `analyzer`:**
    ```bash
    kubectl -n cyber-triage-lab exec triage-workbench -c analyzer -- python3 /scripts/simulate_traffic.py
    ```
 
-4. **Revisar logs del receptor interno para correlación:**
+4. **Inspect internal receiver logs for correlation:**
    ```bash
    kubectl -n cyber-triage-lab logs deploy/benign-receiver
    ```
 
 ---
 
-## 4. Extracción hacia Wireshark Externo
+## 4. Extraction to External Wireshark
 
-Extrae los artefactos y la captura `.pcapng` a la estación local mediante `kubectl cp`:
+Copy the artifacts and `.pcapng` capture to the local workstation via `kubectl cp`:
 
 ```bash
 mkdir output
 kubectl cp cyber-triage-lab/triage-workbench:/work/captures/triage_capture.pcapng output/triage_capture.pcapng -c capturer
-kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/manual_tecnico_v2.pdf output/manual_tecnico_v2.pdf -c analyzer
+kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/technical_manual_v2.pdf output/technical_manual_v2.pdf -c analyzer
 kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/static_report.txt output/static_report.txt -c analyzer
 ```
 
-Abre `output/triage_capture.pcapng` en **Wireshark** en el equipo local.
+Open `output/triage_capture.pcapng` in **Wireshark** on the local machine.
 
 ---
 
-## 5. Pautas de Análisis y Decisión de Triage
+## 5. Analysis Guidelines & Triage Decision
 
-- **Análisis estático:** Verificar integridad (hashes — `D3-FH`), metadatos del creador/productor (`T1036`) y presencia de objetos activos o enlaces externos dentro del documento (`/OpenAction`, `/JavaScript`, `/JS`, `/URI` — `T1204.002`, `T1059.007` ↔ `D3-FCR`).
-- **Análisis de red en Wireshark:** Separar el tráfico base del clúster (resoluciones DNS internas válidas y handshakes estándar) de indicadores atípicos como consultas DNS sin resolución (`NXDOMAIN`, `T1071.004`/`T1568` ↔ `D3-DTA`) y solicitudes HTTP periódicas sobre el puerto `8080` (`T1105`, `T1071.001`, `T1571` ↔ `D3-PMAD`, `D3-CSPP`).
-- **Veredicto de triage:** Sustentar si el caso corresponde a **Falso Positivo**, **Triage Elevado** o **Escalación a DFIR** combinando evidencia estática y de red bajo lenguaje **MITRE ATT&CK**, y proponer controles defensivos mapeados a **MITRE D3FEND** (aislamiento de red por defecto `D3-NI`/`D3-OTF`, endurecimiento de visores de documentos `D3-ACH` y monitoreo/filtrado DNS `D3-DTA`/`D3-DNSAL`).
+- **Static analysis:** Verify integrity (hashes — `D3-FH`), creator/producer metadata (`T1036`), and active structural objects or embedded links inside the document (`/OpenAction`, `/JavaScript`, `/JS`, `/URI` — `T1204.002`, `T1059.007` ↔ `D3-FCR`).
+- **Network analysis in Wireshark:** Separate baseline cluster traffic (valid internal DNS resolutions and standard TCP handshakes) from atypical indicators such as unresolved DNS lookups (`NXDOMAIN`, `T1071.004`/`T1568` ↔ `D3-DTA`) and periodic HTTP requests on port `8080` (`T1105`, `T1071.001`, `T1571` ↔ `D3-PMAD`, `D3-CSPP`).
+- **Triage verdict:** Justify whether the case corresponds to **False Positive**, **Elevated Triage**, or **Escalate to DFIR** by combining static and network evidence using **MITRE ATT&CK** terminology, and propose defensive controls mapped to **MITRE D3FEND** (default-deny network isolation `D3-NI`/`D3-OTF`, PDF viewer hardening `D3-ACH`, and DNS anomaly monitoring/filtering `D3-DTA`/`D3-DNSAL`).
 
 ---
 
-## 6. Valor Pedagógico y Mapeo por Fase con MITRE ATT&CK y MITRE D3FEND
+## 6. Pedagogical Value & Phase-by-Phase Mapping with MITRE ATT&CK and MITRE D3FEND
 
-### Qué son y qué valor aportan al aula
-- **MITRE ATT&CK®** estandariza la taxonomía de **Tácticas y Técnicas** adversarias. Aunque este laboratorio es 100% benigno, permite que el estudiante clasifique los indicadores *simulados* usando el mismo marco empleado en SOC y DFIR reales.
-- **MITRE D3FEND™** complementa a ATT&CK con un grafo de **contramedidas defensivas** (*Harden, Detect, Isolate, Evict*) enlazadas mediante **Artefactos Digitales** compartidos (objetos PDF, consultas DNS, cabeceras HTTP, procesos de contenedor).
-- **Valor agregado docente:**
-  1. Evita que la práctica sea una lista aislada de comandos y la convierte en **defensa informada por amenazas (*Threat-Informed Defense*)**.
-  2. Demuestra por qué el triage elevado supera las limitaciones de las firmas antivirus (`D3-FH`) mediante reglas de contenido (`D3-FCR`) y correlación de red (`D3-DTA`, `D3-PMAD`, `D3-CSPP`).
-  3. Da trazabilidad directa entre los manifiestos de seguridad de Kubernetes (`NetworkPolicy`, `seccomp`, `non-root`) y los controles reales de endurecimiento y aislamiento de D3FEND.
-  4. Proporciona una rúbrica objetiva para evaluar los veredictos y recomendaciones técnicas de los estudiantes.
+### What They Are & What Value They Bring to the Classroom
+- **MITRE ATT&CK®** standardizes the taxonomy of adversary **Tactics and Techniques**. Although this lab is 100% benign, it enables students to classify *simulated* indicators using the same operational framework used in real SOC and DFIR teams.
+- **MITRE D3FEND™** complements ATT&CK with a knowledge graph of **defensive countermeasures** (*Harden, Detect, Isolate, Evict*) connected through shared **Digital Artifacts** (PDF objects, DNS queries, HTTP headers, container processes).
+- **Instructor & pedagogical value:**
+  1. Turns the lab from an isolated checklist of commands into **Threat-Informed Defense**.
+  2. Demonstrates why elevated triage goes beyond antivirus signature checks (`D3-FH`) using structural content rules (`D3-FCR`) and network telemetry correlation (`D3-DTA`, `D3-PMAD`, `D3-CSPP`).
+  3. Provides direct traceability between Kubernetes security manifests (`NetworkPolicy`, `seccomp`, non-root) and concrete D3FEND hardening/isolation controls.
+  4. Gives instructors an objective rubric for evaluating student verdicts and defensive recommendations.
 
-### Funcionamiento en cada fase del laboratorio
+### How They Work in Each Lab Phase
 
-| Fase del Laboratorio | Qué ocurre (ATT&CK — Comportamiento Simulado / Mitigado) | Cómo actúa MITRE D3FEND (Contramedida Activa o Recomendada) |
+| Lab Phase | What Happens (ATT&CK — Simulated / Mitigated Behavior) | How MITRE D3FEND Operates (Active or Recommended Control) |
 | :--- | :--- | :--- |
-| **Fase 1: Despliegue y Contención** (`kubectl apply`) | Mitiga preventivamente `T1611` (Escape al Host), `T1552.007` (API de Contenedor) y `T1048` (Exfiltración). | **Isolate & Harden:** `D3-NI` (Namespace + `default-deny-all`), `D3-OTF`/`D3-ITF` (filtrado de red), `D3-EI` (aislamiento del sidecar `capturer`), `D3-SCF` (`seccomp`), `D3-LFP` (RootFS solo lectura). |
-| **Fase 2: Artefacto y Triage Estático** (`generate_artifact.py`, `static_triage.py`) | Simula `T1566.001` (Adjunto), `T1204.002` (`/OpenAction`), `T1059.007` (`/JavaScript`, `/JS`) y `T1036` (metadatos atípicos). | **Detect:** `D3-FH` (MD5/SHA-256 para integridad sin alerta por firma) y `D3-FCR` (inspección de etiquetas estructurales y extracción de `/URI`). |
-| **Fase 3: Captura y Simulación de Red** (`tshark`, `simulate_traffic.py`) | Simula `T1071.004`/`T1568` (`NXDOMAIN`), `T1105` (`GET /docs/manual-update`), `T1071.001` (`POST /telemetry/ping` cada 2s) y `T1571` (`:8080`). | **Detect & Isolate:** `D3-DTA` (recolección `.pcapng` completa en el sidecar aislado) con contención estricta de salida (`D3-OTF`/`D3-ITF`). |
-| **Fase 4: Extracción y Wireshark Externo** (`kubectl cp` + Wireshark) | Correlaciona artefactos estáticos (`/URI`) con consultas DNS fallidas y cadencia HTTP periódica para reconstruir la cadena comportamental. | **Detect:** `D3-DTA` (`dns.flags.rcode == 3`), `D3-PMAD` (`User-Agent` y cabeceras HTTP) y `D3-CSPP` (perfilado de payloads JSON y periodicidad). |
-| **Fase 5: Veredicto, Controles y Limpieza** (Informe + `kubectl delete`) | Calibra el veredicto en **Triage Elevado** (señales correlacionadas sin ejecución maliciosa ni exfiltración confirmada). | **Harden, Isolate & Evict:** Recomienda `D3-ACH` (deshabilitar JS en visores PDF), `D3-DNSAL`/`D3-DNSDL` y `D3-OTF` en CNI; ejecuta `D3-PT` al destruir el Namespace efímero. |
+| **Phase 1: Deployment & Containment** (`kubectl apply`) | Proactively mitigates `T1611` (Escape to Host), `T1552.007` (Container API), and `T1048` (Exfiltration). | **Isolate & Harden:** `D3-NI` (Namespace + `default-deny-all`), `D3-OTF`/`D3-ITF` (traffic filtering), `D3-EI` (`capturer` sidecar separation), `D3-SCF` (`seccomp`), `D3-LFP` (read-only RootFS). |
+| **Phase 2: Artifact & Static Triage** (`generate_artifact.py`, `static_triage.py`) | Simulates `T1566.001` (Attachment), `T1204.002` (`/OpenAction`), `T1059.007` (`/JavaScript`, `/JS`), and `T1036` (atypical metadata). | **Detect:** `D3-FH` (MD5/SHA-256 integrity hashing without signature hit) and `D3-FCR` (structural marker inspection and `/URI` extraction). |
+| **Phase 3: Capture & Network Simulation** (`tshark`, `simulate_traffic.py`) | Simulates `T1071.004`/`T1568` (`NXDOMAIN`), `T1105` (`GET /docs/manual-update`), `T1071.001` (`POST /telemetry/ping` every 2s), and `T1571` (`:8080`). | **Detect & Isolate:** `D3-DTA` (full `.pcapng` capture in isolated `capturer` sidecar) under strict egress/ingress containment (`D3-OTF`/`D3-ITF`). |
+| **Phase 4: Extraction & External Wireshark** (`kubectl cp` + Wireshark) | Correlates static artifacts (`/URI`) with failed DNS lookups and periodic HTTP cadence to reconstruct the behavioral chain. | **Detect:** `D3-DTA` (`dns.flags.rcode == 3`), `D3-PMAD` (`User-Agent` and HTTP headers), and `D3-CSPP` (JSON payload and periodicity profiling). |
+| **Phase 5: Verdict, Controls & Cleanup** (Report + `kubectl delete`) | Calibrates the verdict as **Elevated Triage** (correlated indicators without confirmed malicious execution or external exfiltration). | **Harden, Isolate & Evict:** Recommends `D3-ACH` (disable JS in PDF viewers), `D3-DNSAL`/`D3-DNSDL`, and CNI-enforced `D3-OTF`; executes `D3-PT` when tearing down the ephemeral Namespace. |
 
-> Referencia técnica completa con diagramas y matriz cruzada: [mitre_attack_d3fend.md](mitre_attack_d3fend.md).
+> Full technical reference with diagrams and cross-reference matrix: [mitre_attack_d3fend.md](mitre_attack_d3fend.md).
 
 ---
 
-## 7. Limpieza del Laboratorio
+## 7. Lab Cleanup
 
 ```bash
 kubectl delete -f k8s/00-namespace.yaml

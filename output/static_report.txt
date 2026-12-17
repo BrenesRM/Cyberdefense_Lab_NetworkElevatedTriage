@@ -1,11 +1,11 @@
-=== REPORTE DE ANALISIS ESTATICO (BENIGNO) ===
-Archivo: /work/artifacts/manual_tecnico_v2.pdf
-Tamano: 1275 bytes
-MD5:    7fd1d9f916fa8fe06cdf5eab23e579f0
-SHA256: 9728a836853ad0dd799b135f28d5cd83c6ee73a0432803e89dbca98bbbe35d63
-Cabecera: %PDF-1.4
+=== STATIC ANALYSIS REPORT (BENIGN) ===
+File:   /work/artifacts/technical_manual_v2.pdf
+Size:   1274 bytes
+MD5:    b15b4503d4d7f86e3cbf561e5a892fe1
+SHA256: e32c5ea6c7430ba6e57c959a9f9d745e88bab658cfb6407363af6235f4b5af78
+Header: %PDF-1.4
 
---- Indicadores Estructurales ---
+--- Structural Indicators ---
 /OpenAction : 1
 /JavaScript : 1
 /JS         : 1
@@ -13,5 +13,5 @@ Cabecera: %PDF-1.4
 /Author     : 1
 /Producer   : 1
 
---- URIs Detectadas ---
+--- Detected URIs ---
 - http://benign-receiver.cyber-triage-lab.svc.cluster.local:8080/docs/manual-update

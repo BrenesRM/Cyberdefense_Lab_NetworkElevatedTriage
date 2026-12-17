@@ -1,4 +1,4 @@
-# 1. Politica base: denegacion por defecto de trafico saliente (egress) e entrante (ingress)
+# 1. Base policy: default-deny all outbound (egress) and inbound (ingress) traffic
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -10,7 +10,7 @@ spec:
     - Ingress
     - Egress
 ---
-# 2. Permitir solo resolucion DNS interna (CoreDNS) y comunicacion controlada dentro del Namespace
+# 2. Allow only internal DNS resolution (CoreDNS) and controlled communication inside the Namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -21,7 +21,7 @@ spec:
   policyTypes:
     - Egress
   egress:
-    # Resolucion DNS hacia CoreDNS en kube-system
+    # DNS resolution to CoreDNS in kube-system
     - to:
         - namespaceSelector:
             matchLabels:
@@ -34,7 +34,7 @@ spec:
           port: 53
         - protocol: TCP
           port: 53
-    # Comunicacion HTTP interna hacia el receptor benigno dentro del mismo Namespace
+    # Internal HTTP communication to the benign receiver within the same Namespace
     - to:
         - podSelector:
             matchLabels:
@@ -43,7 +43,7 @@ spec:
         - protocol: TCP
           port: 8080
 ---
-# 3. Permitir trafico entrante al receptor benigno unicamente desde Pods del mismo Namespace
+# 3. Allow inbound traffic to the benign receiver exclusively from triage-workbench Pods in the same Namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

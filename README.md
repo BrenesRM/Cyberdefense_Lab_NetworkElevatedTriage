@@ -68,7 +68,7 @@ kubectl -n cyber-triage-lab exec triage-workbench -c analyzer -- python3 /script
 ```bash
 mkdir output
 kubectl cp cyber-triage-lab/triage-workbench:/work/captures/triage_capture.pcapng output/triage_capture.pcapng -c capturer
-kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/manual_tecnico_v2.pdf output/manual_tecnico_v2.pdf -c analyzer
+kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/technical_manual_v2.pdf output/technical_manual_v2.pdf -c analyzer
 kubectl cp cyber-triage-lab/triage-workbench:/work/artifacts/static_report.txt output/static_report.txt -c analyzer
 ```
 Open `output/triage_capture.pcapng` in local **Wireshark** and correlate it with `output/static_report.txt`.
@@ -119,12 +119,10 @@ For the full explanation, Mermaid architecture bridge, and cross-reference matri
 | `k8s/02-configmap-scripts.yaml` | Benign Python stdlib scripts (generator, static triage, simulator, receiver) |
 | `k8s/03-receiver-service.yaml` | Internal `benign-receiver` Deployment and ClusterIP Service |
 | `k8s/04-triage-lab-pod.yaml` | Multi-container `triage-workbench` Pod (`analyzer` + `capturer`) |
-| `docs/student_guide_en.md` | Student Lab Guide (English) |
-| `docs/guia_estudiantes_es.md` | Student Lab Guide (Spanish) |
-| `docs/guia_laboratorio.md` | Instructor & Classroom Reference Guide (Spanish) |
+| `docs/student_guide.md` | Student Lab Guide |
+| `docs/lab_guide.md` | Instructor & Classroom Reference Guide |
 | `docs/mitre_attack_d3fend.md` | MITRE ATT&CK & D3FEND Threat-Informed Defense Guide (Value & Phase-by-Phase Mapping) |
-| `docs/arquitectura_iso42010_arcadia.md` | ISO/IEC/IEEE 42010 + ARCADIA Architecture & Design Document (Mermaid) |
-| `docs/arquitectura_iso42010_arcadia.html` | Interactive Visual Architecture Dossier (Mermaid + PDF Print) |
-| `docs/reporte_preliminar.md` | Preliminary Pilot Report (Draft / Non-Final) |
-| `proyecto_lab_triage_k8s.md` | Master Lab Prompt & Project Specification |
-| `output/` | Pilot run outputs (`manual_tecnico_v2.pdf`, `static_report.txt`, `triage_capture.pcapng`) |
+| `docs/architecture_iso42010_arcadia.md` | ISO/IEC/IEEE 42010 + ARCADIA Architecture & Design Document (Mermaid) |
+| `docs/architecture_iso42010_arcadia.html` | Interactive Visual Architecture Dossier (Mermaid + PDF Print) |
+| `docs/preliminary_report.md` | Preliminary Pilot Report (Draft / Non-Final) |
+| `output/` | Pilot run outputs (`technical_manual_v2.pdf`, `static_report.txt`, `triage_capture.pcapng`) |

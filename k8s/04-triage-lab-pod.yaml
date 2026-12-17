@@ -12,7 +12,7 @@ spec:
     seccompProfile:
       type: RuntimeDefault
   containers:
-    # Contenedor sin privilegios para generacion de artefactos, analisis estatico y simulacion benigna
+    # Unprivileged container for artifact generation, static analysis, and benign traffic simulation
     - name: analyzer
       image: python:3.12-alpine
       command: ["sh", "-c", "mkdir -p /work/artifacts && exec sleep infinity"]
@@ -38,7 +38,7 @@ spec:
         - name: workdir
           mountPath: /work
 
-    # Sidecar de captura con capacidades minimas restringidas exclusivamente a NET_RAW y NET_ADMIN
+    # Packet capture sidecar with minimal capabilities restricted strictly to NET_RAW and NET_ADMIN
     - name: capturer
       image: nicolaka/netshoot:v0.13
       command: ["sh", "-c", "mkdir -p /work/captures && exec sleep infinity"]
